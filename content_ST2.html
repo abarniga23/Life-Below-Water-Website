@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sustainable Fishing - OceanSpark</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            /* CERT GRID */
+            .cert-grid  { 
+				display: grid; 
+				grid-template-columns: repeat(3,1fr); 
+				gap: 16px; 
+				margin-top: 20px; 
+			}
+            .cert-card  { 
+				background: #fff; 
+				border: 2px solid #C4DEFF; 
+				border-radius: 12px; 
+				padding: 18px; 
+				text-align: center; 
+				transition: all 0.2s; 
+			}
+            .cert-name  { 
+				font-size: 15px; 
+				margin-bottom: 6px; 
+			}
+            .cert-desc  { 
+				font-size: 12px; 
+				color: #6B7280; 
+				line-height: 1.5; 
+			}
+        </style>
+    </head>
+    <body id="top">
+        <header>
+            <div class="navbar">
+                <div class="logo">
+                    <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="home.html" class="active">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">AIS</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- Hero with video background -->
+            <div class="content-hero">
+                <!-- Background video — autoplay, muted, loops continuously -->
+                <video class="hero-video" autoplay muted loop playsinline>
+                    <source src="Videos/content_ST2.mp4" type="video/mp4">
+                </video>
+                <!-- Dark overlay so text stays readable -->
+                <div class="hero-overlay"></div>
+                <!-- Text content on top -->
+                <div class="content-hero-inner">
+                    <h1>Sustainable Fishing</h1>
+                    <p>Fishing feeds billions of people and supports hundreds of millions of livelihoods — but our oceans are under pressure. Discover what sustainable fishing means, why it matters, and what you can do.</p>
+                </div>
+            </div>
+            <div class="content-layout">
+                <!-- Sidebar -->
+                <aside class="content-sidebar">
+                    <div class="sidebar-label">Contents</div>
+                    <ol class="sidebar-nav">
+                        <li><a href="#what">1. What Is Sustainable Fishing?</a></li>
+                        <li><a href="#overfishing">2. The Overfishing Crisis</a></li>
+                        <li><a href="#methods">3. Destructive Fishing Methods</a></li>
+                        <li><a href="#practices">4. Sustainable Practices</a></li>
+                        <li><a href="#aquaculture">5. Aquaculture</a></li>
+                        <li><a href="#choices">6. Your Seafood Choices</a></li>
+                        <li><a href="#certs">7. Labels & Certifications</a></li>
+                    </ol>
+                </aside>
+                <!-- Content -->
+                <div>
+                    <h1 class="content-page-title">Sustainable Fishing</h1>
+                    <p class="content-intro">
+                        For thousands of years, fishing has sustained human civilisations — providing food, employment, and cultural identity to coastal communities across every continent. Yet in just a few decades, modern industrial fishing has grown so powerful that it now threatens to destroy the very ecosystems it depends upon. Understanding sustainable fishing is no longer optional — it is one of the most pressing conservation challenges of our time, and one directly connected to the United Nations' SDG 14: Life Below Water.
+                    </p>
+                    <!-- SECTION 1 -->
+                    <section id="what" class="content-section">
+                        <h2>What Is Sustainable Fishing?</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>Sustainable fishing means managing fish populations at a healthy level so that they can continue to reproduce and recover indefinitely. In its simplest form, it means catching fish at a rate no faster than populations can naturally replenish. But sustainability goes beyond just numbers — it also means protecting the ecosystems fish depend on, minimising harm to non-target species, and ensuring that fishing communities can continue their way of life for generations to come.</p>
+                                <div class="highlight-box">
+                                    <strong>Key principle:</strong> Sustainable fishing takes both people and nature into account. It is not just about protecting marine life — it is about protecting the livelihoods of the 113 million people employed in small-scale fisheries worldwide.
+                                </div>
+                                <p>Whether commercial, recreational, or subsistence fishing, sustainability requires the same fundamental commitment: fish today without destroying the ability to fish tomorrow.</p>
+                            </div>
+                            <div class="section-img">
+                                <img src="Images/Sustainable-Fishing.jpg" alt="Fishing nets being pulled from the ocean showing a large catch">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- SECTION 2 -->
+                    <section id="overfishing" class="content-section">
+                        <h2>The Overfishing Crisis</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>Overfishing occurs when fish are caught faster than populations can reproduce. The scale of today's crisis is staggering. According to the Food and Agriculture Organisation of the United Nations (FAO), approximately one third of all global fish stocks are being harvested at biologically unsustainable levels — a figure that has more than tripled since 1974.</p>
+                                <p>Some of the most striking collapses include the Atlantic bluefin tuna, whose spawning population has fallen to an estimated 21–29% of its 1970 level, and the cod populations of the Grand Banks off Newfoundland, which collapsed so dramatically in 1992 that the fishery was shut down entirely — and has never fully recovered.</p>
+                                <div class="highlight-box">
+                                    <strong>The Smithsonian Ocean Institute</strong> notes that fishers now remove more than 77 billion kilograms of wildlife from the sea each year — a rate scientists warn could soon lead to the collapse of the world's fisheries.
+                                </div>
+                            </div>
+                            <div class="section-img">
+                                <img src="Images/overfishing.jpg" alt="Aerial view of fishing boats on a wide river">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- SECTION 3 -->
+                    <section id="methods" class="content-section">
+                        <h2>Destructive Fishing Methods</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>Many of the fishing techniques used by industrial fleets cause enormous collateral damage to marine ecosystems. Understanding these methods is the first step towards demanding better alternatives.</p>
+                                <ul class="styled-list">
+                                    <li><strong>Bottom trawling</strong> — Large nets dragged across the ocean floor destroy coral, sponges, and seafloor habitats that took centuries to form, in a single pass.</li>
+                                    <li><strong>Longlining</strong> — Lines stretching up to 100 kilometres with thousands of baited hooks catch target species but also accidentally hook seabirds, sea turtles, sharks, and dolphins.</li>
+                                    <li><strong>Purse seining</strong> — Nets used to encircle large shoals of fish can scoop up hundreds of thousands of individuals at once, including juvenile fish that have never had a chance to reproduce.</li>
+                                    <li><strong>Dynamite and poison fishing</strong> — Illegal in most countries but still practised in parts of Southeast Asia, these methods obliterate entire reef ecosystems.</li>
+                                </ul>
+                                <p>Bycatch — the accidental capture of non-target species — is one of the greatest hidden costs of industrial fishing. Global bycatch is estimated at around 40% of the total marine catch.</p>
+                            </div>
+                            <div class="section-img">
+                                <img src="Images/destructive-fishing.jpg" alt="Fishermen working with nets at a waterside dock">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- SECTION 4 -->
+                    <section id="practices" class="content-section">
+                        <h2>Sustainable Fishing Practices</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>Sustainable fishing is not just the absence of bad practices — it is an active set of strategies and behaviours that protect fish populations and the ecosystems they inhabit.</p>
+                                <ul class="styled-list">
+                                    <li><strong>Science-based catch limits</strong> — Setting quotas based on population data allows fish stocks to naturally replenish between seasons.</li>
+                                    <li><strong>Selective gear</strong> — Fishing equipment designed to catch only target species and sizes minimises bycatch and ecosystem damage.</li>
+                                    <li><strong>Marine Protected Areas (MPAs)</strong> — Designated no-take zones allow fish populations to recover and act as nurseries that replenish surrounding areas.</li>
+                                    <li><strong>Seasonal closures</strong> — Restricting fishing during spawning periods protects reproductive cycles and enables populations to grow.</li>
+                                    <li><strong>Community management</strong> — Empowering local fishing communities to co-manage their own fisheries creates investment in long-term sustainability.</li>
+                                    <li><strong>Traceability systems</strong> — Digital tracking of fish from boat to plate reduces illegal, unreported, and unregulated (IUU) fishing.</li>
+                                </ul>
+                            </div>
+                            <div class="section-img">
+                                <img src="Images/practice.jpg" alt="Fresh fish displayed on ice at a seafood market stall">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- SECTION 5 -->
+                    <section id="aquaculture" class="content-section">
+                        <h2>Aquaculture — Farming the Sea</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>Aquaculture — the farming of fish, shellfish, seaweed, and other aquatic organisms — now accounts for over half of all seafood consumed globally and is the fastest-growing food production sector in the world. Done responsibly, it offers a genuine pathway to reducing pressure on wild stocks.</p>
+                                <p>Well-managed aquaculture operations can provide consistent, traceable supply chains and produce species like tilapia, mussels, oysters, and seaweed with relatively low environmental footprints.</p>
+                                <div class="highlight-box">
+                                    <strong>However</strong>, poorly managed aquaculture can introduce disease to wild populations, pollute local waterways with waste and chemicals, and require large quantities of wild-caught "forage fish" as feed.
+                                </div>
+                                <p>The key is certification. The Aquaculture Stewardship Council (ASC) independently audits fish farms and awards its label only to operations meeting high standards for environmental and social responsibility.</p>
+                            </div>
+                            <div class="section-img">
+                                <img src="Images/aquaculture.jpg" alt="Person fishing on a sandy beach showing aquaculture practices">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- SECTION 6 -->
+                    <section id="choices" class="content-section">
+                        <h2>Your Seafood Choices Matter</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>As a student and consumer, your purchasing decisions carry real influence. Every time you choose certified sustainable seafood, you send a signal to retailers, restaurants, and the wider supply chain that responsible fishing matters.</p>
+                                <ul class="styled-list">
+                                    <li>Look for the <strong>MSC blue label</strong> on wild-caught fish packaging — it guarantees the product was certified by the Marine Stewardship Council.</li>
+                                    <li>Look for the <strong>ASC label</strong> on farmed seafood products from certified responsible aquaculture operations.</li>
+                                    <li>Use the <strong>Seafood Watch app</strong> by the Monterey Bay Aquarium — it gives instant sustainability ratings for hundreds of species by region.</li>
+                                    <li>Consult the <strong>Good Fish Guide</strong> by the Marine Conservation Society, which rates species green, amber, or red based on their sustainability status.</li>
+                                    <li>Ask restaurants where their fish comes from — responsible establishments should be able to answer confidently.</li>
+                                    <li>Diversify your seafood choices — eating a wider variety of species reduces pressure on overfished favourites like tuna, cod, and salmon.</li>
+                                </ul>
+                            </div>
+                            <div class="section-img">
+                                <img src="Images/seafood.jpg" alt="MSC and ASC certification labels on sustainable seafood packaging">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- SECTION 7 -->
+                    <section id="certs" class="content-section">
+                        <h2>Labels and Certifications to Look For</h2>
+                        <p>Certification schemes are one of the most powerful tools consumers have to identify truly sustainable seafood. These independent bodies audit fishing operations against rigorous environmental and social standards before awarding their labels.</p>
+                        <div class="cert-grid">
+                            <div class="cert-card">
+                                <div class="cert-name">MSC Blue Label</div>
+                                <div class="cert-desc">Marine Stewardship Council — guarantees wild-caught fish from an independently audited, certified sustainable fishery.</div>
+                            </div>
+                            <div class="cert-card">
+                                <div class="cert-name">ASC Label</div>
+                                <div class="cert-desc">Aquaculture Stewardship Council — certifies responsibly farmed fish and shellfish to strict environmental and social standards.</div>
+                            </div>
+                            <div class="cert-card">
+                                <div class="cert-name">Dolphin Safe</div>
+                                <div class="cert-desc">Guarantees tuna was caught without using methods that encircle or harm dolphin pods, protecting non-target marine mammals.</div>
+                            </div>
+                            <div class="cert-card">
+                                <div class="cert-name">Organic Aquaculture</div>
+                                <div class="cert-desc">Certifies that farmed seafood was raised without synthetic chemicals, antibiotics, or genetically modified feed.</div>
+                            </div>
+                            <div class="cert-card">
+                                <div class="cert-name">Friend of the Sea</div>
+                                <div class="cert-desc">Certifies both wild-caught and farmed seafood products that meet standards for sustainable fishing and environmental protection.</div>
+                            </div>
+                            <div class="cert-card">
+                                <div class="cert-name">Seafood Watch</div>
+                                <div class="cert-desc">Free app by Monterey Bay Aquarium that rates hundreds of species green, yellow, or red based on sustainability at point of purchase.</div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                    <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                </div>
+                    <p>A student website dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+                        <li><a href="validation_ST2.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+        <a href="#top" class="go-to-top">↑</a>
+    </body>
+</html>

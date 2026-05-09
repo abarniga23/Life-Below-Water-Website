@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Marine Biodiversity - OceanSpark</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            .section-grid { 
+				display: grid; 
+				grid-template-columns: 1fr ; 
+				gap: 34px; 
+				align-items: start;
+			}
+            .highlight-box-info  { 
+				background: linear-gradient(135deg,#EEF4FF,#E8FFF9); 
+				border-left: 4px solid #7B9CFF; 
+				border-radius: 0 12px 12px 0; 
+				padding: 16px 20px; 
+				margin: 18px 0; 
+				font-size: 14px; 
+				color: #2A4080; 
+				line-height: 1.7; 
+			}
+            /* STAT GRID */
+            .stat-grid { 
+				display: grid; 
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+				gap: 16px; 
+				margin: 20px 0; 
+			}
+            .stat-card { 
+				background: linear-gradient(135deg, rgba(26,45,90,0.06), rgba(116,203,189,0.10)); 
+				padding: 20px; 
+				border-radius: 12px; 
+				border: 1px solid rgba(255,255,255,0.5); 
+			}
+            .stat-card strong { 
+				font-family: Georgia, serif; 
+				color: #1A2D5A; 
+				display: block; 
+				margin-bottom: 8px; 
+				font-size: 15px; 
+			}
+            .stat-card p { 
+				font-size: 14px; 
+				color: #4A5568; 
+				line-height: 1.6; 
+				margin: 0; 
+			}
+            /* OCEAN TABLE */
+            .ocean-table { 
+				width: 100%; 
+				border-collapse: collapse; 
+				margin: 20px 0; 
+				border-radius: 12px; 
+				overflow: hidden; 
+			}
+            .ocean-table th { 
+				background: #1A2D5A; 
+				color: #fff; 
+				padding: 12px 16px; 
+				text-align: left; 
+				font-family: Georgia, serif; 
+			}
+            .ocean-table td { 
+				padding: 12px 16px; 
+				border-bottom: 1px solid #eef2f5; 
+				background: #fff; 
+				font-size: 14px; 
+				color: #4A5568; 
+			}
+            /* RED LIST GRID */
+            .redlist-grid { 
+				display: grid; 
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+				gap: 24px; 
+				margin-top: 24px; 
+			}
+            .redlist-card { 
+				border: 2px solid #7DD8C8; 
+				border-radius: 14px; 
+				padding: 20px; 
+				background: #fff; 
+			}
+            .redlist-card img { 
+				width: 100%; 
+				height: 160px; 
+				object-fit: cover; 
+				border-radius: 10px; 
+				margin-bottom: 14px; 
+				display: block; 
+			}
+            .redlist-card strong { 
+				font-family: Georgia, serif; 
+				color: #1A2D5A; 
+				display: block; 
+				margin-bottom: 8px; 
+				font-size: 15px; 
+			}
+            .redlist-card p { 
+				font-size: 14px; 
+				color: #4A5568; 
+				line-height: 1.6; 
+				margin: 0; 
+			}
+            /* ABYSS ITEMS */
+            .abyss-item { 
+				border-left: 4px solid #7DD8C8; 
+				background: rgba(200,247,255,0.25); 
+				padding: 16px 20px; 
+				margin-bottom: 12px; 
+				border-radius: 0 12px 12px 0; 
+			}
+            .abyss-item strong { 
+				font-family: Georgia, serif; 
+				color: #1A2D5A; 
+				display: block; 
+				margin-bottom: 6px; 
+			}
+            .abyss-item p { 
+				font-size: 14px; 
+				color: #4A5568; 
+				line-height: 1.6; 
+				margin: 0; 
+			}
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="navbar">
+                <div class="logo">
+                    <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="home.html" class="active">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">AIS</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- Hero with video background -->
+            <div class="content-hero">
+                <video class="hero-video" autoplay muted loop playsinline>
+                    <source src="Videos/Untitled_design.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+                <div class="content-hero-inner">
+                    <h1>Marine Biodiversity</h1>
+                    <p>The ocean is home to an extraordinary diversity of life — from microscopic phytoplankton that produce half of Earth's oxygen, to the blue whale, the largest animal ever to have existed. 70% of our oxygen. 95% of our living space. 100% of our future.</p>
+                </div>
+            </div>
+
+            <div class="content-layout">
+                <!-- Sidebar -->
+                <aside class="content-sidebar">
+                    <div class="sidebar-label">Contents</div>
+                    <ol class="sidebar-nav">
+                        <li><a href="#definition">1. Marine Biodiversity</a></li>
+                        <li><a href="#engineers">2. Ecosystem Engineers</a></li>
+                        <li><a href="#oceans">3. World of Five Oceans</a></li>
+                        <li><a href="#abyss">4. Into the Alien Abyss</a></li>
+                        <li><a href="#redlist">5. The Red List</a></li>
+                        <li><a href="#resilience">6. The Resilience Factor</a></li>
+                        <li><a href="#action">7. 2026 Turning Point</a></li>
+                    </ol>
+                </aside>
+
+                <!-- Content -->
+                <div>
+                    <h1 class="content-page-title">Marine Biodiversity</h1>
+                    <p class="content-intro">
+                        Marine biodiversity is the vast, shimmering web of life beneath the waves — from microscopic bacteria to the 30-meter Blue Whale. It is the engine that keeps our planet habitable. Discover what lives below the surface, why it matters, and what we must do to protect it.
+                    </p>
+
+                    <!-- SECTION 1 -->
+                    <section id="definition" class="content-section">
+                        <h2>What Is Marine Biodiversity?</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>Marine biodiversity is the vast, shimmering web of life beneath the waves — from microscopic bacteria to the 30-meter Blue Whale. It is the engine that keeps our planet habitable.</p>
+                                <div class="stat-grid">
+                                    <div class="stat-card">
+                                        <strong>The Census of the Sea</strong>
+                                        <p>Scientists estimate there are between 700,000 and 1 million species in our oceans.</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <strong>The Knowledge Gap</strong>
+                                        <p>We have only described about 240,000. We are discovering new life every single day in 2026.</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <strong>The World's Lungs</strong>
+                                        <p>Microscopic phytoplankton produce over 50% of Earth's oxygen. Every second breath you take comes from the sea.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2 -->
+                    <section id="engineers" class="content-section">
+                        <h2>Ecosystem Engineers (Blue Carbon)</h2>
+                        <div>
+                            <div class="abyss-item">
+                                <strong>Mangrove Cathedrals</strong>
+                                <p>Found along tropical coasts like Tamil Nadu, these trees store carbon in mud 35x faster than land-based rainforests.</p>
+                            </div>
+                            <div class="abyss-item">
+                                <strong>Seagrass Meadows</strong>
+                                <p>These "Lungs of the Sea" cover less than 0.2% of the seafloor but bury 10% of all oceanic carbon.</p>
+                            </div>
+                            <div class="abyss-item">
+                                <strong>The Whale Pump</strong>
+                                <p>Whales circulate essential nutrients to the surface, fertilizing the phytoplankton that cool our planet.</p>
+                            </div>
+                            <div class="highlight-box-info">
+                                <strong>2026 Discovery:</strong> Researchers in the Bay of Bengal have confirmed that deep-sea sediments can trap CO2 as "gas hydrates," locking carbon away for millennia.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3 -->
+                    <section id="oceans" class="content-section">
+                        <h2>A World of Five Oceans</h2>
+                        <p style="font-size:15px; color:#4A5568; margin-bottom:16px;">Each of the world's five oceans has its own unique biological identity and key biodiversity features.</p>
+                        <table class="ocean-table">
+                            <thead>
+                                <tr><th>Ocean</th><th>Identity</th><th>Key Biodiversity Feature</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Pacific</td><td>The Giant</td><td>The Coral Triangle: The highest species count on Earth.</td></tr>
+                                <tr><td>Atlantic</td><td>The Highway</td><td>The Sargasso Sea: A floating seaweed forest and turtle nursery.</td></tr>
+                                <tr><td>Indian</td><td>The Powerhouse</td><td>Blue Carbon Hubs: Home to massive seagrass and mangrove stores.</td></tr>
+                                <tr><td>Southern</td><td>The Extremist</td><td>Krill Swarms: The tiny engine feeding all Antarctic life.</td></tr>
+                                <tr><td>Arctic</td><td>The Frontier</td><td>Specialized Endemics: Home to Narwhals and ice-adapted life.</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- SECTION 4 -->
+                    <section id="abyss" class="content-section">
+                        <h2>Into the Alien Abyss</h2>
+                        <p style="font-size:15px; color:#4A5568; margin-bottom:16px;">Life below 1,000 meters is stranger than fiction. These are some of the most extraordinary creatures from the deep.</p>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <strong>The Mystery Mollusk</strong>
+                                <p>A translucent swimming sea slug that glows neon blue and can "drop" a glowing limb to trick predators.</p>
+                            </div>
+                            <div class="stat-card">
+                                <strong>The Darth Vader Isopod</strong>
+                                <p>A foot-long armored scavenger discovered in 2025 that patrols the seafloor using massive, sensitive antennae.</p>
+                            </div>
+                            <div class="stat-card">
+                                <strong>The Phantom Jelly</strong>
+                                <p>A ghost-like giant with mouth-arms stretching 33 feet long — the length of a school bus.</p>
+                            </div>
+                            <div class="stat-card">
+                                <strong>The Death-Ball Sponge</strong>
+                                <p>A sphere covered in microscopic glass hooks that snags passing prey like living velcro.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5 -->
+                    <section id="redlist" class="content-section">
+                        <h2>The Red List: Species on the Edge</h2>
+                        <p style="font-size:15px; color:#4A5568;">Biodiversity is declining at an unprecedented rate. These species are on the absolute brink, fighting a race against time.</p>
+                        <div class="redlist-grid">
+                            <div class="redlist-card">
+                                <img src="Images/Vaquita.webp" alt="Vaquita">
+                                <strong>The Vaquita: World's Rarest Mammal</strong>
+                                <p>Threat: Drowning in illegal "gillnets" in the Gulf of California. Only a handful remain.</p>
+                            </div>
+                            <div class="redlist-card">
+                                <img src="Images/Scalloped-Hammerhead.jpg" alt="Scalloped Hammerhead">
+                                <strong>Scalloped Hammerhead: Fin Trade Victim</strong>
+                                <p>Threat: Targeted for the shark fin trade. They are highly sensitive to capture stress.</p>
+                            </div>
+                            <div class="redlist-card">
+                                <img src="Images/Hawksbill-Turtle.jpg" alt="Hawksbill Turtle">
+                                <strong>Hawksbill Turtle: Trade &amp; Climate Combatant</strong>
+                                <p>Threat: Endangered by the illegal "tortoiseshell" trade and nesting beach loss to rising seas.</p>
+                            </div>
+                            <div class="redlist-card">
+                                <img src="Images/Right-Whale.jpg" alt="North Atlantic Right Whale">
+                                <strong>North Atlantic Right Whale: ~350 Left</strong>
+                                <p>Threat: Fatal entanglement in fishing gear and strikes from massive cargo ships.</p>
+                            </div>
+                            <div class="redlist-card">
+                                <img src="Images/Ghost-Octopus.avif" alt="Ghost Octopus">
+                                <strong>Ghost Octopus: Deep-Sea Mining At-Risk</strong>
+                                <p>Threat: Mining disturbs the seafloor where they lay eggs on sponges that take decades to grow.</p>
+                            </div>
+                            <div class="redlist-card">
+                                <img src="Images/Blue-Whale.jpg" alt="Blue Whale">
+                                <strong>Blue Whale: Planet's Largest, Still Endangered</strong>
+                                <p>Threat: Vessel strikes and climate change affecting their food source (krill swarms).</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 6 -->
+                    <section id="resilience" class="content-section">
+                        <h2>The Resilience Factor: Earth's Life Support</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>A diverse ocean isn't just a "nice-to-have" — it is our global life-support system. Biodiversity acts as an insurance policy: the more species we have, the better the ocean can survive heatwaves, pollution, and disease. Without this variety, the "Blue Machine" that absorbs 90% of Earth's excess heat and 30% of our CO2 begins to break down.</p>
+                                <div class="highlight-box-info">
+                                    <strong>The Domino Effect (Trophic Cascades):</strong> Nature relies on Keystone Species to maintain balance. When a top predator like a shark or a protector like a sea otter disappears, it triggers a Trophic Cascade — a devastating domino effect.
+                                </div>
+                                <ul class="styled-list">
+                                    <li><strong>Without Sharks:</strong> Mid-sized fish overpopulate and wipe out smaller species, turning vibrant reefs into underwater deserts.</li>
+                                    <li><strong>Without Otters:</strong> Sea urchins multiply unchecked, devouring entire kelp forests and destroying homes for thousands of other creatures.</li>
+                                </ul>
+                                <p style="font-weight:700; color:#1A2D5A; margin-top:16px;">The Bottom Line: We aren't just saving animals; we are saving the engine that allows us to breathe, eat, and exist on land.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 7 -->
+                    <section id="action" class="content-section">
+                        <h2>The 2026 Turning Point: How You Can Be the Spark</h2>
+                        <div class="section-grid">
+                            <div>
+                                <p>The High Seas Treaty is now in effect, aiming to protect 30% of the ocean by 2030. Here is how you can contribute:</p>
+                                <ul class="styled-list">
+                                    <li><strong>Stop the Plastic Tide:</strong> Switch to reusables; plastic ingestion is a leading killer of Albatrosses and Turtles.</li>
+                                    <li><strong>Support "No-Take" Zones:</strong> Support Marine Protected Areas (MPAs) where ecosystems can heal.</li>
+                                    <li><strong>Choose Sustainable:</strong> Use your voice and your wallet to support traceable, sustainable seafood.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+                        <li><a href="validation_ST4.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+        <a href="#top" class="go-to-top">↑</a>
+    </body>
+</html>

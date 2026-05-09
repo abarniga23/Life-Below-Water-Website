@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor — Ilavanche Senthilkumar</title>
+    <link rel="stylesheet" href="style.css"> <style>
+        /* Matches the Student 1 Layout Style precisely */
+        .card {
+            background-color: #FFFFFF;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-top: 4px solid #7DD8C8; 
+            box-shadow: 0 4px 14px rgba(26,45,90,0.08);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        main { flex: 3; }
+
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card { 
+            background: #FFFFFF; 
+            border-radius: 22px;
+            box-shadow: 0 4px 14px rgba(26,45,90,0.08);
+            padding: 1.8rem; 
+            border-top: 4px solid #7DD8C8; 
+        }
+
+        .aside-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #1A2D5A;
+            font-size: 1.05rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid rgba(125, 216, 200, 0.15);
+        }
+
+        .nav-ul { list-style: none; margin: 0; }
+        .nav-ul > li {
+            font-weight: 700;
+            color: #1A2D5A;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-ul ul { list-style: none; margin: 0 0 0 0.4rem; }
+        .nav-ul a {
+            color: #1ea4c5;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: block;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+
+        .nav-ul a:hover {
+            background: rgba(125, 216, 200, 0.15);
+            color: #1A2D5A;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd; 
+            padding: 10px;             
+            text-align: left;
+        }
+
+        th {
+            background-color: #1A2D5A;
+            color: #FFFFFF;
+        }
+
+        .top { text-align: right; margin-top: 1.5rem; }
+        .top a {
+            background: #1A2D5A; 
+            color: #fff; 
+            padding: 0.5rem 1.4rem;
+            border-radius: 30px; 
+            font-weight: 600;
+            font-size: 0.84rem; 
+            text-decoration: none; 
+            display: inline-block;
+            transition: all 0.25s ease;
+        }
+
+        /* Reference list specific styling */
+        .ref li {
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="stud">
+    <center><h2>Ilavanche Senthilkumar, OceanSpark, Student 04</h2></center>
+</section>
+
+<div class="container">
+    <main>
+        <section class="card">
+            <h2 id="profile">User Profile Page Implementation</h2>
+            <h3>Technical Description</h3>
+            <p>I engineered the User Profile page as an interactive "Action Journey" using pure JavaScript logic to handle state management across three data-gathering steps. I utilized prompt-based inputs to collect user data and stored them in a central JavaScript object structure. To provide immediate visual feedback, I implemented a dynamic progress bar that updates its width and percentage text via DOM manipulation as questions are answered. I also added logic to handle "skipped" steps, ensuring that only provided information is revealed in the final summary output section.</p> 
+            
+            <h3>Accessibility</h3>
+            <p>Accessibility was ensured by adding focusable tabindex attributes and ARIA landmarks to the interactive step cards. I implemented keyboard-aware event listeners to allow "Enter" key navigation. For readability, I used a high-contrast teal and navy palette over a semi-transparent background to ensure the text remains legible over any background elements.</p>
+            
+            <h3>Links</h3>
+            <p><a href="validation_ST4.html#profileVal">View Validation Report</a> | <a href="profile.html">Go to User Profile Page</a></p>
+        </section>
+
+        <section class="card">
+            <h2 id="sitemap">Graphical Sitemap (SVG) Development</h2>
+            <h3>Technical Description</h3>
+            <p>The sitemap was built entirely using Scalable Vector Graphics (SVG) to guarantee perfect resolution at any zoom level. I utilized SVG group elements (&lt;g&gt;) to bundle shapes and text together into clickable nodes wrapped in &lt;a&gt; tags for site navigation. I calculated precise coordinates within a 1000x650 viewBox to draw the hierarchical structure using &lt;line&gt; and &lt;path&gt; tags. For visual polish, I added CSS transitions to the &lt;rect&gt; elements to create an interactive fill-and-stroke effect when users hover over different pages.</p>
+            
+            <h3>Accessibility</h3>
+            <p>I met accessibility requirements by embedding &lt;title&gt; tags within each SVG node group to act as alternative text for screen readers. I also implemented a custom CSS :focus state that applies a thick electric-blue stroke around nodes when they are selected via the keyboard "Tab" key.</p>
+            
+            <h3>Links</h3>
+            <p><a href="validation_ST4.html#sitemapVal">View Validation Report</a> | <a href="sitemap.html">Go to Graphical Sitemap</a></p>
+        </section>
+
+        <section class="card">
+            <h2 id="content">Marine Biodiversity Content Page</h2>
+            <h3>Technical Description</h3>
+            <p>The Marine Biodiversity page features a custom "Station Log" design. I implemented a two-column CSS Grid layout with a sticky sidebar that allows users to jump between sections like "The Red List" and "Ecosystem Engineers" without losing their place. I integrated an HTML5 &lt;video&gt; background for the hero section and styled the species gallery using an auto-fitting grid that maintains responsive card sizes. Key biological stats were highlighted using linear-gradient backgrounds to create a modern, data-driven look.</p> 
+            
+            <h3>Accessibility</h3>
+            <p>I maintained a high level of accessibility by following a strict heading hierarchy from H1 to H3 to ensure a logical reading order. Every image of endangered marine life includes a descriptive alt attribute to support visually impaired users. Interactive sidebar links were tested to ensure anchor tags properly shift focus to the intended content sections.</p>
+            
+            <h3>Links</h3>
+            <p><a href="validation_ST4.html#contentVal">View Validation Report</a> | <a href="content_ST4.html">Go to Content Page</a></p>
+        </section>
+
+        <section class="card">
+            <h2 id="challenge">Challenges and Lessons Learned</h2>
+            <p>A significant challenge was ensuring the SVG sitemap connector lines scaled proportionally across mobile and desktop devices. I resolved this by mastering the SVG viewBox attribute to create a resolution-independent coordinate system. Another technical hurdle was the JavaScript logic for the "skipped information" requirement in the profile, which I solved by using a Boolean array to track answered prompts and conditionally applying CSS display styles to summary rows.</p> 
+        </section>
+
+        <section class="card">
+            <h2 id="compliance">Compliance</h2>
+            <p>All pages developed for this project follow the Janet Web Publishing guidelines and accessibility best practices. I ensured that all biological information and statistics are referenced accurately to prevent misinformation. All media files were checked for copyright status or sourced from the public domain. No misleading or malicious code is included, and the interactive elements operate securely within the browser environment.</p> 
+        </section>
+
+        <section class="card">
+            <h2 id="group">Group Meetings and Contribution Log</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="6">Group Meetings and Contribution Log</th>
+                    </tr>
+                    <tr>
+                        <th>Meeting</th>
+                        <th>Date & Time</th>
+                        <th>Format</th>
+                        <th>Objective</th>
+                        <th>Attended</th>
+                        <th>Individual Contribution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>22 Feb 2026</td><td>Google Meet</td><td>Agree SDG and assign roles</td><td>Yes</td><td>I agreed to be Student 4 and lead the profile and sitemap tasks.</td></tr>
+                    <tr><td>2</td><td>5 March 2026</td><td>Google Meet</td><td>SDG Update</td><td>Yes</td><td>Contributed biodiversity research for the new goal.</td></tr>
+                    <tr><td>3</td><td>15 Mar 2026</td><td>Google Meet</td><td>Global CSS & Template</td><td>Yes</td><td>Assisted in finalizing the teal and navy brand variables.</td></tr>
+                    <tr><td>4</td><td>24 Mar 2026</td><td>Physical</td><td>Progress Review</td><td>Yes</td><td>Demonstrated the SVG node hierarchy and interactive links.</td></tr>
+                    <tr><td>5</td><td>25 Mar 2026</td><td>Physical</td><td>Final Polish</td><td>Yes</td><td>Ensured my pages correctly integrated the shared template.</td></tr>
+                    <tr><td>6</td><td>27 Mar 2026</td><td>Physical</td><td>Final Review</td><td>Yes</td><td>Verified accessibility labels across all of my components.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2 id="ref">References</h2>
+            <ul class="ref">
+                <li>IUCN Red List (2026) <i>The IUCN Red List of Threatened Species.</i> Available at: <a href="https://www.iucnredlist.org/" target="_blank">https://www.iucnredlist.org/</a> (Provides data on the Vaquita, Hawksbill Turtle, and Blue Whale status).</li>
+                <li>National Geographic (2024) <i>The Ocean’s Lungs: How Phytoplankton Produce Oxygen.</i> Available at: <a href="https://www.nationalgeographic.com/" target="_blank">https://www.nationalgeographic.com/</a> (Supports the information on the world's lungs and oxygen production).</li>
+                <li>NOAA Fisheries (2025) <i>Ecosystem Engineers: Mangroves and Seagrasses.</i> Available at: <a href="https://www.fisheries.noaa.gov/" target="_blank">https://www.fisheries.noaa.gov/</a> (Information regarding Blue Carbon and tropical coast ecosystems).</li>
+                <li>Ocean Census (2026) <i>The Census of Marine Life: Discovering Deep-Sea Species.</i> Available at: <a href="https://oceancensus.org/" target="_blank">https://oceancensus.org/</a> (Data regarding the 700,000 to 1 million estimated marine species).</li>
+                <li>United Nations (2023) <i>The High Seas Treaty: Protecting 30% of the Ocean by 2030.</i> Available at: <a href="https://www.un.org/" target="_blank">https://www.un.org/</a> (Reference for the "2026 Turning Point" and global protection goals).</li>
+                <li>World Wildlife Fund (WWF) (2025) <i>Trophic Cascades: The Importance of Keystone Species.</i> Available at: <a href="https://www.worldwildlife.org/" target="_blank">https://www.worldwildlife.org/</a> (Supporting information on the Domino Effect, sharks, and sea otters).</li>
+                <li>MDN Web Docs (2026) <i>SVG: Scalable Vector Graphics.</i> Available at: <a href="https://developer.mozilla.org/" target="_blank">https://developer.mozilla.org/</a>.</li>
+                <li>Duckett, J. (2011). <i>HTML and CSS: Design and Build Websites.</i> John Wiley & Sons.</li>
+            </ul>
+        </section>
+
+        <p class="top"><a href="#top">Go to top</a></p>
+    </main>
+
+    <aside>
+        <div class="aside-card">
+            <h3>Core pages developed:</h3>
+            <ul class="nav-ul">
+                <li>
+                    Ilavanche Senthilkumar
+                    <ul>
+                        <li><a href="#profile">User Profile</a></li>
+                        <li><a href="#sitemap">Sitemap</a></li>
+                        <li><a href="#content">Content Page</a></li>
+                    </ul>
+                </li>
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+            <li><a href="#compliance">Compliance</a></li>
+            <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+            <li><a href="#ref">References</a></li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+                        <li><a href="validation_ST4.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+</body>
+</html>

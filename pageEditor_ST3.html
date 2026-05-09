@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Page Editor Student -  Hamda</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .card {
+            background-color: #FFFFFF ;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-top:4px solid #7DD8C8; 
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        main {
+            flex: 3;
+        }
+
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card { 
+            background:#FFFFFF; 
+            border-radius:22px;
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+            padding:1.8rem; 
+            border-top:4px solid #7DD8C8; 
+        }
+
+        .aside-card h3 {
+            font-family:'Playfair Display',serif;
+            color:#1A2D5A;
+            font-size:1.05rem;
+            margin-bottom:1.1rem;
+            padding-bottom:0.6rem;
+            border-bottom:2px solid rgba(125,216,200,0.15);
+        }
+
+        .nav-ul { 
+            list-style:none; 
+            margin:0; }
+
+        .nav-ul > li {
+            font-weight:700;
+            color:#1A2D5A;
+            font-size:0.78rem;
+            text-transform:uppercase;
+            letter-spacing:0.8px;
+            margin-top:1rem;
+            margin-bottom:0.2rem;
+        }
+
+        .nav-ul ul { 
+            list-style:none; 
+            margin:0 0 0 0.4rem;
+         }
+
+        .nav-ul ul li { 
+            margin:0.15rem 0; 
+        }
+
+        .nav-ul a {
+            color:#1ea4c5;
+            text-decoration:none;
+            font-size:0.82rem;
+            font-weight:500;
+            display:block;
+            padding:4px 9px;
+            border-radius:8px;
+        }
+
+        .nav-ul a:hover {
+            background:rgba(125,216,200,0.15);
+            color:#1A2D5A;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+            font-family: sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #000000; 
+            padding: 10px;             
+            text-align: left;
+        }
+
+        .top {
+             text-align:right; 
+             margin-top:1.5rem;
+         }
+
+        .top a {
+                background:#1A2D5A; 
+                color:#fff; 
+                padding:0.5rem 1.4rem;
+                border-radius:30px; 
+                font-weight:600;
+                font-size:0.84rem; 
+                text-decoration:none; 
+                display:inline-block;
+                transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1.1); 
+            }
+        .top a:hover {
+             background:#1ea4c5; 
+             transform:translateY(-2px); 
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="stud">
+    <center><h2>Fathima Hamda Dihlan, OceanSpark, Student 03</h2></center>
+</section>
+
+<div class="container">
+
+<main>
+
+<section class="card">
+    <h2 id="feedback">Feedback Page</h2>
+    <h3>Technical Description</h3>
+    <p>The Feedback page was created using HTML, CSS, and JavaScript. The page is divided into two sections: a form submission area and a feedback display area. The form was built using a form element containing input fields for the user's name and email, a textarea for the message, and a fieldset with a legend for the star rating, all paired with label elements to create clear associations between labels and inputs. The feedback display area uses CSS Grid with grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) to arrange submitted feedback cards in a responsive layout. A select dropdown allows users to sort displayed feedback. JavaScript was used to implement client-side form validation, blocking empty submissions and displaying inline error messages, and to handle the sort dropdown by dynamically reordering feedback cards without a page reload.</p>
+    <h3>Accessibility</h3>
+    <p>Accessibility was improved by associating every input and textarea with a label using matching for and id attributes, ensuring screen readers announce each field's purpose correctly. The fieldset and legend elements group the star-rating options semantically. Validation error messages are displayed as visible text rather than colour changes alone, so users with colour vision deficiency can still identify errors. All interactive elements including the submit button and the sort dropdown are fully keyboard-operable, and focus styles are preserved throughout the page.</p>
+    <h3>Link to the validation page</h3>
+    <p><a href="validation_ST3.html#feedbackVal">View Feedback Page validation</a></p>
+    <h3>Link to the page</h3>
+    <p><a href="feedback.html">Feedback Page</a></p>
+</section>
+
+<section class="card">
+    <h2 id="team">Team Page</h2>
+    <h3>Technical Description</h3>
+    <p>The Team page was created using semantic HTML and CSS. Each group member's profile is wrapped in an article element, making each card a self-contained, meaningful unit of content. Inside each article, a figure element wraps the profile img with a figcaption providing the member's name and role as an accessible text association. The page uses CSS Grid with grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) to arrange profile cards into a responsive multi-column layout that reflows automatically on smaller screens with no additional media queries required. Profile images are styled as circles using border-radius: 50% and a teal border to visually link them to the site's colour identity. Cards use box-shadow and a transform: translateY(-4px) hover effect to indicate interactivity.</p>
+    <h3>Accessibility</h3>
+    <p>Accessibility was improved by including descriptive alt attributes on all profile images, identifying the person pictured in each. The figure and figcaption structure provides an accessible text association between each image and the member's name. A correct heading hierarchy is maintained, with one h1 for the page title and one h2 per team member card, allowing screen reader users to navigate between profiles using heading shortcuts. Colour contrast between card text and the white card background meets WCAG 2.1 AA requirements.</p>
+    <h3>Link to the validation page</h3>
+    <p><a href="validation_ST3.html#teamVal">View Team Page validation</a></p>
+    <h3>Link to the page</h3>
+    <p><a href="team.html">Team Page</a></p>
+</section>
+
+<section class="card">
+    <h2 id="content">Content Page - Ocean Plastic &amp; Pollution</h2>
+    <h3>Technical Description</h3>
+    <p>The Content page was created using semantic HTML elements such as article, section, header, and figure to organise the layout clearly. A hero section with a background image and a dark overlay was added to make the page heading easy to read. The article content is constrained with max-width: 860px and centred with margin: auto to maintain an optimal reading line length on wide screens. CSS Grid is used in the statistics section to place a key-facts panel alongside body text. A highlight-box callout styled with a left border and a light teal background colour surfaces key statistics visually and separates them from the main article text. All written content was researched from reputable external sources including NOAA, the National Park Service, The Ocean Cleanup, the Arctic Portal, and a peer-reviewed article from PubMed Central, and is fully referenced in the References section below.</p>
+    <h3>Accessibility</h3>
+    <p>Accessibility was improved by including descriptive alt attributes on all images, relevant to their visual content. A strict heading hierarchy is maintained throughout, with one h1 for the page title and h2 for each thematic section, providing a logical document outline for screen readers. The blockquote element is used semantically for cited statistics rather than for visual indentation. External links include descriptive link text and open in a new tab using target="_blank" with rel="noopener noreferrer" for security. Colour contrast across all text and headings meets WCAG 2.1 AA thresholds.</p>
+    <h3>Link to the validation page</h3>
+    <p><a href="validation_ST3.html#contentVal">View Content Page validation</a></p>
+    <h3>Link to the page</h3>
+    <p><a href="content_ST3.html">Student 03 - Ocean Plastic &amp; Pollution</a></p>
+</section>
+
+<section class="card">
+    <h2 id="challenge">Challenges and Lessons Learned</h2>
+    <p>One of the main challenges on the Feedback Page was getting the sort-by dropdown to work correctly. The dropdown list was appearing outside its container instead of expanding from the select element. This was caused by the wrapper element missing position: relative, which meant the absolutely-positioned list escaped its intended bounding box. Adding position: relative to the wrapper and setting position: absolute, top: 100%, and z-index on the list fixed the issue.</p>
+    <p>Another challenge was aligning feedback cards consistently in the grid. Cards with longer message text grew taller than their neighbours, making rows look uneven. Applying align-items: stretch on the grid container and using min-height on cards resolved the height mismatch. A JavaScript "Read more / Show less" toggle was also added to prevent very long messages from stretching individual cards disproportionately.</p>
+    <p>Preventing empty feedback submissions was also a challenge. HTML5 required attributes alone were not always sufficient, so a JavaScript validation function was implemented on the form's submit event. It checks each required field and calls event.preventDefault() if any is empty, displaying inline error messages next to the offending fields.</p>
+    <p>Maintaining visual alignment consistently across all three of my pages was an ongoing concern, as local CSS overrides occasionally conflicted with the shared stylesheet. The solution was to audit all three pages against style.css systematically, remove redundant overrides, and perform a cross-device review on mobile, tablet, and desktop before submission. These challenges taught me that CSS positioning requires a clear understanding of the parent-child relationship, and that testing at multiple stages throughout development is far more efficient than debugging everything at the end.</p>
+</section>
+
+<section class="card">
+    <h2 id="compliance">Compliance</h2>
+    <p>All three pages I created comply with JANET regulations governing web page publication on university networks. All written content on the Ocean Plastic &amp; Pollution page is factual, educational, and sourced from reputable institutions including NOAA, the National Park Service, The Ocean Cleanup, and peer-reviewed academic publications. No offensive, discriminatory, or inappropriate material is present on any of my pages.</p>
+    <p>All external sources used for the content page are fully referenced in the References section. Images are sourced from royalty-free platforms and are appropriately attributed, in compliance with copyright law and JANET's acceptable use policy. No copyrighted text was reproduced without attribution.</p>
+    <p>The Feedback Page collects only the minimum data required — name, email, and message — and users are not misled about how their input is used. No malicious scripts, tracking code, or unauthorised data collection mechanisms are present across any of my pages, complying with the Computer Misuse Act 1990. All code was written independently by me and was not copied from external sources without understanding or attribution. All pages apply semantic HTML, descriptive alt text, keyboard-accessible controls, and sufficient colour contrast, meeting WCAG 2.1 AA standards and the UK Equality Act 2010. <a href="https://intranet.ecs.westminster.ac.uk/modules/4COSC011W/compliance.html" target="_blank">See the lecture notes for more details on compliance.</a></p>
+</section>
+
+<section class="card">
+    <h2 id="group">Group Meetings and Individual Contribution Log</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="6">Group Meetings and Contribution Log</th>
+            </tr>
+            <tr>
+                <th>Meeting</th>
+                <th>Date &amp; Time</th>
+                <th>Format</th>
+                <th>Objective</th>
+                <th>Attended</th>
+                <th>Your Individual Contribution</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>22nd Feb 2025</td>
+                <td>Online - Google Meet</td>
+                <td>Agree SDG topic and assign individual page responsibilities</td>
+                <td>Yes</td>
+                <td>I agreed to take responsibility for the Feedback Page, Team Page, and the content page for Student 3 (Ocean Plastic &amp; Pollution). I contributed to the discussion on the overall site structure and confirmed the file naming conventions the group would use.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>5th March 2025</td>
+                <td>Online - Google Meet</td>
+                <td>Our SDG goal was changed to a different one.</td>
+                <td>Yes</td>
+                <td>Did research on the new SDG we chose and showed my findings to my group. </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>15th March 2025</td>
+                <td>Online - Google Meet</td>
+                <td>Discussing the template and basic global css and deciding on it.</td>
+                <td>Yes</td>
+                <td>We were dicussing the colour palette. i gave my opinions and suggested some colours.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>24th March 2025</td>
+                <td>Physical</td>
+                <td>Progress review </td>
+                <td>Yes</td>
+                <td>I shared the completed draft of the Ocean Plastic &amp; Pollution content page for group review.</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>25th March 2025</td>
+                <td>Physical</td>
+                <td>Progress review</td>
+                <td>Yes</td>
+                <td>Showed my completed content page and feedback page.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>27th March 2025</td>
+                <td>Physical</td>
+                <td>Progress review</td>
+                <td>Yes</td>
+                <td>Showed everything i had completed and whatever i had left to complete before the deadline.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2 id="ref">References</h2>
+    <ul class="ref">
+
+        <li>Arctic Portal (2022) <i>Ocean Plastic: What You Need to Know.</i> Available at: <a href="https://arcticportal.org/ap-library/news/2838-ocean-plastic-what-you-need-to-know" target="_blank">https://arcticportal.org/ap-library/news/2838-ocean-plastic-what-you-need-to-know</a> (Last accessed: March 2025).</li>
+
+        <li>National Park Service (n.d.) <i>Ocean Plastics.</i> Available at: <a href="https://www.nps.gov/articles/oceanplastics.htm" target="_blank">https://www.nps.gov/articles/oceanplastics.htm</a> (Last accessed: March 2025).</li>
+
+        <li>National Oceanic and Atmospheric Administration – NOAA (n.d.) <i>Plastics in the Ocean.</i> Available at: <a href="https://oceanservice.noaa.gov/hazards/marinedebris/plastics-in-the-ocean.html" target="_blank">https://oceanservice.noaa.gov/hazards/marinedebris/plastics-in-the-ocean.html</a> (Last accessed: March 2025).</li>
+
+        <li>The Ocean Cleanup (n.d.) <i>Ocean Plastic Pollution Explained.</i> Available at: <a href="https://theoceancleanup.com/ocean-plastic-pollution-explained/" target="_blank">https://theoceancleanup.com/ocean-plastic-pollution-explained/</a> (Last accessed: March 2025).</li>
+
+        <li>YouTube (n.d.) <i>Ocean plastic awareness short video.</i> [Online video]. Available at: <a href="https://www.youtube.com/shorts/7wivKRdTZ7g" target="_blank">https://www.youtube.com/shorts/7wivKRdTZ7g</a> (Last accessed: March 2025).</li>
+
+        <li>National Oceanic and Atmospheric Administration – NOAA (n.d.) <i>Marine Debris Education: Sub-topic 4.</i> Available at: <a href="https://oceanservice.noaa.gov/education/tutorial-coastal/marine-debris/md04-sub-01.html" target="_blank">https://oceanservice.noaa.gov/education/tutorial-coastal/marine-debris/md04-sub-01.html</a> (Last accessed: March 2025).</li>
+
+        <li>Prata, J.C. et al. (2021) <i>Environmental Exposure to Microplastics: An Overview on Possible Human Health Effects.</i> PubMed Central. Available at: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7927104/" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC7927104/</a> (Last accessed: March 2025).</li>
+
+        <li>Global Environment Facility – GEF (n.d.) <i>How GEF is Tackling Plastic Pollution.</i> Available at: <a href="https://www.thegef.org/newsroom/feature-stories/how-gef-tackling-plastic-pollution" target="_blank">https://www.thegef.org/newsroom/feature-stories/how-gef-tackling-plastic-pollution</a> (Last accessed: March 2025).</li>
+
+        <li>W3Schools (2025) <i>HTML and CSS Tutorials and Reference.</i> Available at: <a href="https://www.w3schools.com/" target="_blank">https://www.w3schools.com/</a> (Last accessed: March 2025).</li>
+
+        <li>MDN Web Docs (2025) <i>CSS Grid Layout.</i> Available at: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout</a> (Last accessed: March 2025).</li>
+
+        <li>World Wide Web Consortium (2018) <i>Web Content Accessibility Guidelines (WCAG) 2.1.</i> Available at: <a href="https://www.w3.org/TR/WCAG21/" target="_blank">https://www.w3.org/TR/WCAG21/</a> (Last accessed: March 2025).</li>
+
+    </ul>
+</section>
+
+<p class="top"><a href="#top">Go to top</a></p>
+
+</main>
+
+<aside>
+    <div class="aside-card">
+        <h3>Core pages developed:</h3>
+        <ul class="nav-ul">
+            <li>
+                Student 3 - Fathima Hamda Dihlan
+                <ul>
+                    <li><a href="#feedback">Feedback Page</a></li>
+                    <li><a href="#team">Team Page</a></li>
+                    <li><a href="#content">Content Page</a></li>
+                </ul>
+            </li>
+            <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+            <li><a href="#compliance">Compliance</a></li>
+            <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+            <li><a href="#ref">References</a></li>
+        </ul>
+    </div>
+</aside>
+
+</div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+                        <li><a href="validation_ST3.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+</body>
+</html>

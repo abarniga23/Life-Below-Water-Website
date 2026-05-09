@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - Vishmi De Alwis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .card {
+            background-color: #FFFFFF ;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-top:4px solid #7DD8C8; 
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        main {
+            flex: 3;
+        }
+
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card { 
+            background:#FFFFFF; 
+            border-radius:22px;
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+            padding:1.8rem; 
+            border-top:4px solid #7DD8C8; 
+        }
+
+        .aside-card h3 {
+            font-family:'Playfair Display',serif;
+            color:#1A2D5A;
+            font-size:1.05rem;
+            margin-bottom:1.1rem;
+            padding-bottom:0.6rem;
+            border-bottom:2px solid rgba(125,216,200,0.15);
+        }
+
+        .nav-ul { 
+            list-style:none; 
+            margin:0; }
+
+        .nav-ul > li {
+            font-weight:700;
+            color:#1A2D5A;
+            font-size:0.78rem;
+            text-transform:uppercase;
+            letter-spacing:0.8px;
+            margin-top:1rem;
+            margin-bottom:0.2rem;
+        }
+
+        .nav-ul ul { 
+            list-style:none; 
+            margin:0 0 0 0.4rem;
+         }
+
+        .nav-ul ul li { 
+            margin:0.15rem 0; 
+        }
+
+        .nav-ul a {
+            color:#1ea4c5;
+            text-decoration:none;
+            font-size:0.82rem;
+            font-weight:500;
+            display:block;
+            padding:4px 9px;
+            border-radius:8px;
+        }
+
+        .nav-ul a:hover {
+            background:rgba(125,216,200,0.15);
+            color:#1A2D5A;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+            font-family: sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #000000; 
+            padding: 10px;             
+            text-align: left;
+        }
+
+        .top {
+             text-align:right; 
+             margin-top:1.5rem;
+         }
+
+        .top a {
+                background:#1A2D5A; 
+                color:#fff; 
+                padding:0.5rem 1.4rem;
+                border-radius:30px; 
+                font-weight:600;
+                font-size:0.84rem; 
+                text-decoration:none; 
+                display:inline-block;
+                transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1.1); 
+            }
+        .top a:hover {
+             background:#1ea4c5; 
+             transform:translateY(-2px); 
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="stud">
+    <center><h2>Vishmi De Alwis, OceanSpark, Student 01</h2></center>
+</section>
+
+<div class="container">
+
+<main>
+
+<section class="card">
+    <h2 id="home">Home page</h2>
+    <h3>Technical Description</h3>
+    <p>The Home page was structured using semantic HTML elements such as header, nav, section, and footer to improve readability and organisation. A hero section was created using a background image with CSS properties like background-size: cover and background-position: center to ensure responsiveness. Flexbox was used in the navigation bar (display: flex) to align items horizontally and maintain spacing. Cards were used to present content using border-radius, box-shadow, and padding to create a clean modern layout.</p> 
+    <h3>Accessibility</h3>
+    <p>Accessibility was improved by using alt attributes for all images to support screen readers. Semantic HTML elements were used to provide clear structure. Colour contrast between text and background was maintained to ensure readability. Navigation links are clear and easy to access.</p>
+    <h3>Link to the validation page</h3>
+    <p><a href="validation_ST1.html#home">Validation Page</a></p>
+    <h3>Link to the page</h3>
+    <p><a href="home.html">Home page</a></p>
+</section>
+
+<section class="card">
+    <h2 id="gallery">Gallery Page</h2>
+    <h3>Technical Description</h3>
+    <p>The Gallery page was created using HTML, CSS, and JavaScript. A hero section with a video background was added using the video element and styled with CSS to cover the screen. The images are arranged using CSS Grid to create a three-column layout. Each image has styling such as border-radius and hover effects to improve appearance. JavaScript was used to create a lightbox feature. When an image is clicked, a hidden section appears showing a larger image and additional information.</p> 
+    <h3>Accessibility</h3>
+    <p>Accessibility was improved by using alt attributes for all images to support screen readers. Semantic HTML elements were used to provide clear structure. Colour contrast between text and background was maintained to ensure readability. Navigation links are clear and easy to access.</p>
+    <h3>Link to the validation page</h3>
+    <p><a href="validation_ST1.html#gallery">Validation Page</a></p>
+    <h3>Link to the page</h3>
+    <p><a href="gallery.html">Gallery Page</a></p>
+</section>
+
+<section class="card">
+    <h2 id="content">Content Page</h2>
+    <h3>Technical Description</h3>
+    <p>The Content page was created using semantic HTML elements such as header, main, section, and aside to organise the layout clearly. A hero section with a video background was added, with a dark overlay to make the text easier to read. CSS Grid was used to create a two-column layout, with a sidebar for navigation and a main area for content. The sidebar stays visible while scrolling using position: sticky. Content is displayed in sections styled as cards using padding, border-radius, and box-shadow. Images and text are arranged neatly, and additional styling was used to make the page more visually clear and engaging.</p> 
+    <h3>Accessibility</h3>
+    <p>Accessibility was improved by using alt attributes for all images to support screen readers. Semantic HTML elements were used to provide clear structure. Colour contrast between text and background was maintained to ensure readability. Navigation links are clear and easy to access.</p>
+    <h3>Link to the validation page</h3>
+    <p><a href="validation_ST1.html#content">Validation Page</a></p>
+    <h3>Link to the page</h3>
+    <p><a href="content_ST1.html">Student 01 - Content Page</a></p>
+</section>
+
+<section class="card">
+    <h2 id="challenge">Challenges and Lessons Learned</h2>
+    <p>One challenge I faced was creating a consistent layout across all pages using CSS. I solved this by using reusable classes such as cards and containers. I also had to learn how to use the Hero section 
+        and how to put a background video in it as it was something I had never done before. Another challenge was implementing the gallery lightbox using JavaScript, which required understanding how to show and hide elements
+         dynamically. From this, I learned how to better structure my code and improve interactivity using JavaScript.</p> 
+</section>
+
+<section class="card">
+    <h2 id="compliance">Compliance</h2>
+    <p>The pages created follow web accessibility and JANET web publishing guidelines. Semantic HTML elements such as header, nav, main and section were used to provide a clear structure for both users and screen readers. All images include alt text to improve accessibility.
+         Colour contrast and readable fonts were used to ensure content is easy to read for all users.
+
+        In line with JANET regulations, all images and media used are from free and reliable sources and are properly referenced to avoid copyright issues. External links 
+        open appropriately and navigation is clear and consistent across pages. No misleading or harmful content is included, and the website is designed to be user-friendly
+        and accessible. <a href="https://intranet.ecs.westminster.ac.uk/modules/4COSC011W/compliance.html" target="_blank">See the lecture notes for more details on compliance.</a></p> 
+</section>
+
+<section class="card">
+    <h2 id="group">Group Meetings and Individual Contribution Log</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="6">Group Meetings and Contribution Log</th>
+            </tr>
+            <tr>
+                <th>Meeting</th>
+                <th>Date &amp; Time</th>
+                <th>Format</th>
+                <th>Objective</th>
+                <th>Attended</th>
+                <th>Your Individual Contribution</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>22nd Feb 2026</td>
+                <td>Online - Google Meet</td>
+                <td>Agree SDG and assign roles</td>
+                <td>Yes</td>
+                <td>I agreed to take responsibility for the role of Student 1 which includes the template, home page, gallery and a content page</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>5th March 2026</td>
+                <td>Online - Google Meet</td>
+                <td>Our SDG goal was changed to a different one</td>
+                <td>Yes</td>
+                <td>Did research on the new SDG we chose and showed my findings to my group</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>15th March 2026</td>
+                <td>Online - Google meet</td>
+                <td>Discussing the template and basic global css and deciding on it</td>
+                <td>Yes</td>
+                <td>Searched for possible color palettes we could use in the website.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>24th March 2026</td>
+                <td>Physical</td>
+                <td>Progress review</td>
+                <td>Yes</td>
+                <td>Showed my group what I had done so far. Helped finalize the common features we all used in our pages. </td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>25th March 2026</td>
+                <td>Physical</td>
+                <td>Progress review</td>
+                <td>Yes</td>
+                <td>Showed my completed content page and what else I had left to complete of my remaining pages.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>27th March 2026</td>
+                <td>Physical</td>
+                <td>Progress review</td>
+                <td>Yes</td>
+                <td>I showed everything I had completed so far and what else I had left to complete before the deadline we gave ourselves.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2 id="ref">References</h2>
+    <ul class="ref">
+
+        <li>Pexels (2026) <i>Ocean and Marine Life Stock Photos.</i> Available at: <a href="https://www.pexels.com/" target="_blank">https://www.pexels.com/</a> (Last accessed: 27 March 2026).</li>
+
+        <li>W3Schools (2026) <i>HTML and CSS Tutorials and Reference.</i> Available at: <a href="https://www.w3schools.com/" target="_blank">https://www.w3schools.com/</a> (Last accessed: 29 March 2026).</li>
+
+        <li>National Geographic (2026) <i>Ocean Conservation and Marine Biodiversity.</i> Available at: <a href="https://www.nationalgeographic.com/environment/oceans/" target="_blank">https://www.nationalgeographic.com/</a> (Last accessed: 24 March 2026).</li>
+
+        <li>Natural History Museum (2026) <i>Why Coral Reefs are the Rainforests of the Sea.</i> Available at: <a href="https://www.nhm.ac.uk/" target="_blank">https://www.nhm.ac.uk/</a> (Last accessed: 24 March 2026).</li>
+
+        <li>Coral Reef Alliance (2026) <i>Coral Reefs and Medicine.</i> Available at: <a href="https://coral.org/en/blog/coral-reefs-and-medicine/" target="_blank">https://coral.org/</a> (Last accessed: 24 March 2026).</li>
+
+        <li>Issues in Science and Technology (2026) <i>Life-Saving Products from Coral Reefs.</i> Available at: <a href="https://issues.org/" target="_blank">https://issues.org/</a> (Last accessed: 24 March 2026).</li>
+
+    </ul>
+</section>
+
+<p class="top"><a href="#top">Go to top</a></p>
+
+</main>
+
+<aside>
+    <div class="aside-card">
+        <h3>Core pages developed:</h3>
+        <ul class="nav-ul">
+            <li>
+                Student 1 - Vishmi De Alwis
+                <ul>
+                    <li><a href="#home">Home page</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#content">Content</a></li>
+                </ul>
+            </li>
+            <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+            <li><a href="#compliance">Compliance</a></li>
+            <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+            <li><a href="#ref">References</a></li>
+        </ul>
+    </div>
+</aside>
+
+</div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+                        <li><a href="validation_ST1.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+</body>
+</html>

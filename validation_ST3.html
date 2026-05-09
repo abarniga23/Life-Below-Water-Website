@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Page - Fathima Hamda Dihlan</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .card {
+            background-color: #FFFFFF ;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-top:4px solid #7DD8C8; 
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        main {
+            flex: 3;
+        }
+
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card { 
+            background:#FFFFFF; 
+            border-radius:22px;
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+            padding:1.8rem; 
+            border-top:4px solid #7DD8C8; 
+        }
+
+        .aside-card h3 {
+            font-family:'Playfair Display',serif;
+            color:#1A2D5A;
+            font-size:1.05rem;
+            margin-bottom:1.1rem;
+            padding-bottom:0.6rem;
+            border-bottom:2px solid rgba(125,216,200,0.15);
+        }
+
+        .nav-ul { 
+            list-style:none; 
+            margin:0; }
+
+        .nav-ul > li {
+            font-weight:700;
+            color:#1A2D5A;
+            font-size:0.78rem;
+            text-transform:uppercase;
+            letter-spacing:0.8px;
+            margin-top:1rem;
+            margin-bottom:0.2rem;
+        }
+
+        .nav-ul ul { 
+            list-style:none; 
+            margin:0 0 0 0.4rem;
+         }
+
+        .nav-ul ul li { 
+            margin:0.15rem 0; 
+        }
+
+        .nav-ul a {
+            color:#1ea4c5;
+            text-decoration:none;
+            font-size:0.82rem;
+            font-weight:500;
+            display:block;
+            padding:4px 9px;
+            border-radius:8px;
+        }
+
+        .nav-ul a:hover {
+            background:rgba(125,216,200,0.15);
+            color:#1A2D5A;
+        }
+                .top {
+             text-align:right; 
+             margin-top:1.5rem;
+         }
+
+        .top a {
+                background:#1A2D5A; 
+                color:#fff; 
+                padding:0.5rem 1.4rem;
+                border-radius:30px; 
+                font-weight:600;
+                font-size:0.84rem; 
+                text-decoration:none; 
+                display:inline-block;
+                transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1.1); 
+            }
+        .top a:hover {
+             background: #1ea4c5; 
+             transform:translateY(-2px); 
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img src="Images/cw_logo.png" alt="website logo" height="70" width="200">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="stud">
+    <center><h2>Fathima Hamda Dihlan, OceanSpark, Student 03 — Validation Page</h2></center>
+</section>
+
+<div class="container">
+
+<main>
+
+    <!-- FEEDBACK PAGE VALIDATION -->
+    <section class="card">
+        <h2 id="feedbackVal">Feedback Page — Validation</h2>
+        <p>I used the W3C validator to check the Feedback page. The report initially flagged an issue where a button tag was nested inside an anchor tag
+             for the navigation. I fixed this by removing the button and styling the link to look like a button with CSS. After fixing this and adding alt text to 
+             all form elements, the page passed with no errors.</p>
+
+        <img src="Images/feedbackvalidationscreenshot.jpeg" alt="W3C validation result for feedback.html showing no errors">
+
+        <h3>Link to Page</h3>
+        <p><a href="feedback.html" target="_blank">Open Feedback Page</a></p>
+        <h3>Link to Page Editor</h3>
+        <p><a href="pageEditor_ST3.html#feedback">View Feedback Page explanation in Page Editor</a></p>
+    </section>
+
+    <!-- TEAM PAGE VALIDATION -->
+    <section class="card">
+        <h2 id="teamVal">Team Page — Validation</h2>
+        <p>The Team page validation helped me find errors in my image attributes. I had accidentally included 'px' inside the width and height attributes in the HTML, which is invalid.
+             I moved these dimensions to the CSS file. I also renamed some images that had spaces in their names to use hyphens instead, ensuring all file paths were valid.</p>
+
+        <img src="Images/teamvalidationscreenshot.jpeg" alt="W3C validation result for team.html showing no errors">
+
+        <h3>Link to Page</h3>
+        <p><a href="team.html" target="_blank">Open Team Page</a></p>
+        <h3>Link to Page Editor</h3>
+        <p><a href="pageEditor_ST3.html#team">View Team Page explanation in Page Editor</a></p>
+    </section>
+
+    <!-- CONTENT PAGE VALIDATION -->
+    <section class="card">
+        <h2 id="contentVal">Content Page — Ocean Plastic &amp; Pollution Validation</h2>
+        <p>For the Content page, the validator found a warning about my list structure. I had placed a paragraph tag directly inside an unordered list, which isn't allowed.
+         I moved the text inside 'li' tags to fix the structure. Now the semantic layout is correct, and the page is fully compliant with web standards.</p>
+
+        
+        <img src="Images/contentvalidationscreenshot.jpeg" alt="W3C validation result for content_ST3.html showing no errors">
+
+        <h3>Link to Page</h3>
+        <p><a href="content_ST3.html" target="_blank">Open Ocean Plastic &amp; Pollution Page</a></p>
+        <h3>Link to Page Editor</h3>
+        <p><a href="pageEditor_ST3.html#content">View Content Page explanation in Page Editor</a></p>
+    </section>
+    
+
+
+<p class="top"><a href="#top">Go to top</a></p>
+
+</main>
+
+<aside>
+    <div class="aside-card">
+        <h3>Pages Validated:</h3>
+        <ul class="nav-ul">
+            <li>
+                Student 3 - Fathima Hamda Dihlan
+                <ul>
+                    <li><a href="#feedbackVal">Feedback Page</a></li>
+                    <li><a href="#teamVal">Team Page</a></li>
+                    <li><a href="#contentVal">Content Page</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</aside>
+
+</div>
+
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+                        <li><a href="validation_ST3.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Page Student - Abarniga</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .card {
+            background-color: #FFFFFF;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-top: 4px solid #7DD8C8;
+            box-shadow: 0 4px 14px rgba(26,45,90,0.08);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        main {
+            flex: 3;
+        }
+
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card {
+            background: #FFFFFF;
+            border-radius: 22px;
+            box-shadow: 0 4px 14px rgba(26,45,90,0.08);
+            padding: 1.8rem;
+            border-top: 4px solid #7DD8C8;
+        }
+
+        .aside-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #1A2D5A;
+            font-size: 1.05rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid rgba(125,216,200,0.15);
+        }
+
+        .nav-ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .nav-ul > li {
+            font-weight: 700;
+            color: #1A2D5A;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-ul ul {
+            list-style: none;
+            margin: 0 0 0 0.4rem;
+        }
+
+        .nav-ul ul li {
+            margin: 0.15rem 0;
+        }
+
+        .nav-ul a {
+            color: #1ea4c5;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: block;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+
+        .nav-ul a:hover {
+            background: rgba(125,216,200,0.15);
+            color: #1A2D5A;
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-top: 12px;
+        }
+
+        .top {
+            text-align: right;
+            margin-top: 1.5rem;
+        }
+
+        .top a {
+            background: #1A2D5A;
+            color: #fff;
+            padding: 0.5rem 1.4rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1.1);
+        }
+
+        .top a:hover {
+            background: #1ea4c5;
+            transform: translateY(-2px);
+        }
+    </style>
+
+</head>
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <section class="stud">
+        <h2><center>Abarniga Sivabalasundaram - Student 02 - OceanSpark</center></h2>
+    </section>
+
+    <div class="container">
+
+        <main>
+
+            <!-- SPLASH SCREEN VALIDATION -->
+            <section class="card">
+                <h2 id="splashVal">Splash Screen — Validation Report</h2>
+                <p>The Splash Screen was validated using the W3C Nu HTML Checker with no errors. One minor informational note appeared regarding the use of the CSS <code>*, *::before, *::after</code> universal selector inside an embedded style block, but this is not flagged as an error by the validator. The page passed successfully. The SVG circle elements and keyframe animations were all accepted as valid HTML5.</p>
+                <img src="Images/splash-validation.png" alt="W3C validation screenshot for the Splash Screen showing no errors">
+                <h3>Back to Page Editor</h3>
+                <p><a href="pageEditor_ST2.html#splash">Return to the Splash Screen section in the Page Editor</a></p>
+            </section>
+
+            <!-- AIS VALIDATION -->
+            <section class="card">
+                <h2 id="aisVal">SDG Action Impact Simulator — Validation Report</h2>
+                <p>The AIS page was validated with no errors using the W3C Nu HTML Checker. All embedded CSS rules, JavaScript event listeners, and <code>data-*</code> attributes on the action cards were accepted as valid HTML5. The grid layout and custom CSS properties did not cause any validation warnings. The page structure — including <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code> — was fully validated.</p>
+                <img src="Images/ais-validation.png" alt="W3C validation screenshot for the AIS page showing no errors">
+                <h3>Back to Page Editor</h3>
+                <p><a href="pageEditor_ST2.html#ais">Return to the AIS section in the Page Editor</a></p>
+            </section>
+
+            <!-- CONTENT PAGE VALIDATION -->
+            <section class="card">
+                <h2 id="contentVal">Content Page (Sustainable Fishing) — Validation Report</h2>
+                <p>The Sustainable Fishing content page was validated with no errors. The certification grid, sticky sidebar, and internal anchor links all passed HTML validation. Heading hierarchy (<code>&lt;h1&gt;</code> through <code>&lt;h3&gt;</code>) and semantic sectioning elements were correctly structured and accepted by the validator. All <code>id</code> attributes used for internal navigation were unique and correctly referenced by the anchor links.</p>
+                <img src="Images/content-ST2-validation.png" alt="W3C validation screenshot for the Sustainable Fishing content page showing no errors">
+                <h3>Back to Page Editor</h3>
+                <p><a href="pageEditor_ST2.html#content">Return to the Content Page section in the Page Editor</a></p>
+            </section>
+
+            <p class="top"><a href="#top">Go to top</a></p>
+
+        </main>
+
+        <aside>
+            <div class="aside-card">
+                <h3>Pages Validated:</h3>
+                <ul class="nav-ul">
+                    <li>
+                        Student 2 - Abarniga Sivabalasundaram
+                        <ul>
+                            <li><a href="#splashVal">Splash Screen</a></li>
+                            <li><a href="#aisVal">AIS</a></li>
+                            <li><a href="#contentVal">Content</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+                        <li><a href="validation_ST2.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>>
+    </footer>
+
+</body>
+</html>

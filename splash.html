@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Welcome - OceanSpark</title>
+        <style>
+            *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+            body {
+                font-family: sans-serif;
+                color: white;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                overflow: hidden;
+                position: relative;
+                transition: opacity 0.5s ease;
+            }
+
+            .bg { position: fixed; inset: 0; }
+            .bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+            .overlay { position: fixed; inset: 0; background: rgba(0, 30, 40, 0.55); }
+
+            /* --- Bubbles --- */
+            .bub {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(200, 230, 255, 0.35);
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                animation: bfloat 3s ease-in-out infinite;
+                pointer-events: none;
+            }
+
+            @keyframes bfloat {
+                0%   { transform: translateY(0)      scale(1);    opacity: 0.9; }
+                50%  { transform: translateY(-60px)  scale(1.05); opacity: 0.6; }
+                100% { transform: translateY(-130px) scale(0.7);  opacity: 0;   }
+            }
+
+            .bub:nth-child(1)  { width: 36px; height: 36px; bottom: 17%; left: 10%;  animation-delay: 0s;    animation-duration: 2.5s; }
+            .bub:nth-child(2)  { width: 24px; height: 24px; bottom: 10%; left: 18%;  animation-delay: 0.4s;  animation-duration: 3s;   }
+            .bub:nth-child(3)  { width: 44px; height: 44px; bottom: 40%; left: 28%;  animation-delay: 0.8s;  animation-duration: 2.2s; }
+            .bub:nth-child(4)  { width: 18px; height: 18px; bottom: 23%; left: 38%;  animation-delay: 1.2s;  animation-duration: 3.5s; }
+            .bub:nth-child(5)  { width: 32px; height: 32px; bottom: 28%; left: 48%;  animation-delay: 0.2s;  animation-duration: 2.8s; }
+            .bub:nth-child(6)  { width: 50px; height: 50px; bottom: 54%; left: 55%;  animation-delay: 1.5s;  animation-duration: 2.4s; }
+            .bub:nth-child(7)  { width: 22px; height: 22px; bottom: 39%; left: 64%;  animation-delay: 0.6s;  animation-duration: 3.2s; }
+            .bub:nth-child(8)  { width: 40px; height: 40px; bottom: 43%; left: 72%;  animation-delay: 1.8s;  animation-duration: 2.6s; }
+            .bub:nth-child(9)  { width: 16px; height: 16px; bottom: 12%; left: 82%;  animation-delay: 0.3s;  animation-duration: 3.8s; }
+            .bub:nth-child(10) { width: 28px; height: 28px; bottom: 33%; left: 90%;  animation-delay: 1s;    animation-duration: 2.9s; }
+            .bub:nth-child(11) { width: 38px; height: 38px; bottom: 56%; left: 22%;  animation-delay: 2s;    animation-duration: 2.3s; }
+            .bub:nth-child(12) { width: 20px; height: 20px; bottom: 30%; left: 44%;  animation-delay: 2.4s;  animation-duration: 3.1s; }
+            .bub:nth-child(13) { width: 46px; height: 46px; bottom: 26%; left: 60%;  animation-delay: 0.9s;  animation-duration: 2.7s; }
+            .bub:nth-child(14) { width: 26px; height: 26px; bottom: 35%; left: 76%;  animation-delay: 1.6s;  animation-duration: 3.4s; }
+            .bub:nth-child(15) { width: 34px; height: 34px; bottom: 18%; left: 34%;  animation-delay: 2.8s;  animation-duration: 2.1s; }
+
+            /* --- Main content --- */
+            .content {
+                position: relative;
+                z-index: 10;
+                max-width: 620px;
+                padding: 40px 20px;
+            }
+
+            .sdg-tag {
+                display: inline-block;
+                background: rgba(255, 255, 255, 0.15);
+                border: 1px solid rgba(255, 255, 255, 0.6);
+                color: white;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                padding: 6px 18px;
+                border-radius: 20px;
+                margin-bottom: 24px;
+            }
+
+            h1 {
+                font-size: clamp(36px, 6vw, 60px);
+                font-weight: 900;
+                line-height: 1.1;
+                margin-bottom: 16px;
+                text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+            }
+
+            h1 span {
+                background: linear-gradient(135deg, #7FFFFF, #FFFFFF);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .tagline {
+                font-size: 18px;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 16px;
+                letter-spacing: 1px;
+            }
+
+            .mission {
+                font-size: 15px;
+                color: rgba(255, 255, 255, 0.85);
+                line-height: 1.7;
+                margin-bottom: 28px;
+                text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+            }
+
+            .team-label {
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.55);
+                margin-bottom: 12px;
+            }
+
+            .team-names {
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-bottom: 36px;
+            }
+
+            .name-tag {
+                background: rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                padding: 6px 16px;
+                border-radius: 20px;
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+            /* --- Fish countdown ring --- */
+            .fish-countdown {
+                position: relative;
+                width: 130px;
+                height: 130px;
+                margin: 0 auto 14px;
+            }
+
+            .fish-countdown svg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                transform: rotate(-90deg);
+            }
+
+            .ring-bg {
+                fill: none;
+                stroke: rgba(255, 255, 255, 0.15);
+                stroke-width: 4;
+            }
+
+            .ring-progress {
+                fill: none;
+                stroke: rgba(127, 255, 255, 0.9);
+                stroke-width: 4;
+                stroke-linecap: round;
+                stroke-dasharray: 352;
+                stroke-dashoffset: 0;
+                animation: ringDrain 4s linear forwards;
+            }
+
+            @keyframes ringDrain {
+                0%   { stroke-dashoffset: 0;   }
+                100% { stroke-dashoffset: 352; }
+            }
+
+            .fish-num {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 42px;
+                font-weight: 900;
+                color: white;
+                text-shadow: 0 0 20px rgba(127, 255, 255, 0.6);
+            }
+
+            /* 3 fish spaced evenly at 120deg apart */
+            .fish-orbit {
+                position: absolute;
+                width: 130px;
+                height: 130px;
+                top: 0;
+                left: 0;
+                transform-origin: center center;
+                animation: fishOrbit 1.4s linear infinite;
+            }
+
+            .fish1 { animation-delay:  0s;    }
+            .fish2 { animation-delay: -0.47s; }
+            .fish3 { animation-delay: -0.93s; }
+
+            .fish-icon {
+                position: absolute;
+                font-size: 32px;
+                top: -18px;
+                left: 50%;
+                transform: translateX(-50%);
+                filter: drop-shadow(0 0 6px rgba(127, 255, 255, 0.8));
+            }
+
+            @keyframes fishOrbit {
+                0%   { transform: rotate(0deg);    }
+                100% { transform: rotate(-360deg); }
+            }
+
+            .countdown-label {
+                font-size: 11px;
+                color: rgba(255, 255, 255, 0.55);
+                margin-bottom: 28px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            /* --- Skip button --- */
+            .skip-btn {
+                background: transparent;
+                border: 2px solid rgba(255, 255, 255, 0.4);
+                color: white;
+                padding: 10px 28px;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                font-family: sans-serif;
+                transition: all 0.2s;
+            }
+
+            .skip-btn:hover {
+                border-color: white;
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateY(-2px);
+            }
+
+            .skip-btn:focus {
+                outline: 3px solid rgba(127, 255, 255, 0.8);
+                outline-offset: 3px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="bg">
+            <img src="Images/splash-bg.jpg" alt="Sea turtle swimming underwater over a coral reef">
+        </div>
+
+        <div class="overlay"></div>
+
+        <div class="bub"></div><div class="bub"></div><div class="bub"></div>
+        <div class="bub"></div><div class="bub"></div><div class="bub"></div>
+        <div class="bub"></div><div class="bub"></div><div class="bub"></div>
+        <div class="bub"></div><div class="bub"></div><div class="bub"></div>
+        <div class="bub"></div><div class="bub"></div><div class="bub"></div>
+
+        <div class="content">
+            <div class="sdg-tag">SDG 14 · Life Below Water</div>
+
+            <h1><span>OceanSpark</span></h1>
+            <p class="tagline">Igniting Action for Life Below Water</p>
+
+            <p class="mission">
+                A student-built website dedicated to protecting our oceans by promoting
+                practical actions individuals and communities can take to preserve marine life
+                and ensure a sustainable future.
+            </p>
+
+            <div class="team-label">Our Team</div>
+            <div class="team-names">
+                <span class="name-tag">Vishmi</span>
+                <span class="name-tag">Abarniga</span>
+                <span class="name-tag">Hamda</span>
+                <span class="name-tag">Ilavanche</span>
+            </div>
+
+            <div class="fish-countdown">
+                <svg width="130" height="130" viewBox="0 0 130 130">
+                    <circle class="ring-bg"       cx="65" cy="65" r="56"/>
+                    <circle class="ring-progress"  cx="65" cy="65" r="56"/>
+                </svg>
+                <div class="fish-orbit fish1"><div class="fish-icon">🐟</div></div>
+                <div class="fish-orbit fish2"><div class="fish-icon">🐟</div></div>
+                <div class="fish-orbit fish3"><div class="fish-icon">🐟</div></div>
+                <div class="fish-num" id="countdown">4</div>
+            </div>
+
+            <div class="countdown-label">Entering site in...</div>
+
+            <button class="skip-btn" aria-label="Skip intro and go to home page" onclick="skipIntro()">
+                Skip Intro →
+            </button>
+        </div>
+
+        <script>
+            let count = 4;
+            let countdownInterval;
+            let redirectTimeout;
+
+            window.onload = function () {
+                const el = document.getElementById('countdown');
+
+                redirectTimeout = setTimeout(function () {
+                    window.location.href = 'home.html';
+                }, 4000);
+
+                countdownInterval = setInterval(function () {
+                    count--;
+                    el.textContent = count;
+                    if (count <= 0) clearInterval(countdownInterval);
+                }, 1000);
+            };
+
+            function skipIntro() {
+                clearInterval(countdownInterval);
+                clearTimeout(redirectTimeout);
+                window.location.href = 'home.html';
+            }
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Gallery - OceanSpark</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+             /* HERO */
+            .hero-section {
+                min-height: 600px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 20, 50, 0.55);
+            }
+            .hero-content {
+                position: relative;
+                z-index: 1;
+                padding: 48px 20px;
+                max-width: 720px;
+            }
+
+            .hero-content h1 {
+                font-family: 'Playfair Display', Georgia, serif;
+                font-size: clamp(30px, 5vw, 56px);
+                font-weight: 900;
+                color: white;
+                margin-bottom: 16px;
+                line-height: 1.1;
+                text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+            }
+            .hero-content p {
+                color: rgba(255,255,255,0.88);
+                font-size: 17px;
+                line-height: 1.75;
+                max-width: 580px;
+                margin: 0 auto;
+            }
+
+            /*Gallery*/
+
+            .gallery-section {
+                padding: 40px 8%;
+                text-align: center;
+            }
+
+            .gallery-title {
+                font-size: 25px;
+                margin-bottom: 30px;
+                font-family: 'Playfair Display', Georgia, serif;
+            }
+
+            /*gallery grid area*/
+
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .gallery-img {
+                width: 100%;
+                height: 200px;
+                border-radius: 10px;
+                object-fit: cover;
+                cursor: pointer;
+                transition: transform 0.3s;
+            } 
+
+            
+            /* LIGHTBOX STYLES */
+            .lightbox {
+                display: none;
+                position: fixed;
+                top: 0; 
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 1000;
+                justify-content: center;
+                align-items: center;
+            }
+
+            #lightbox-img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+
+            }
+
+            .extended-view-card {
+                background: white;
+                width: 90%;
+                max-width: 500px;
+                border-radius: 20px;
+                overflow: hidden; /* Keeps image corners rounded at top */
+                display: flex;
+                flex-direction: column;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+                animation: fadeIn 0.3s ease-out;
+            }
+            
+            @keyframes fadeIn {
+                from { transform: translateY(20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+
+            /* THE SPECIFIC IMAGE SECTION (Requirement) */
+            .extended-info {
+                padding: 24px;
+                color: #333;
+                text-align: left;
+
+            }
+            
+            .extended-info h2 {
+                font-family: 'Playfair Display', serif;
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+
+
+            .controls {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 20px;
+            }
+
+            .controls button {
+                padding: 6px 12px;
+                border: 1px solid #ddd;
+                background: white;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 13px;
+                transition: all 0.2s;
+
+            }
+
+            .controls button:hover {
+                background: #f0f0f0;
+            }
+
+            .close-action-btn {
+                    background: #7DD8C8;
+                    color: white;
+                    border: none;
+                    padding: 12px 24px;
+                    border-radius: 8px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    margin-top: 10px;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    width: fit-content;
+                }
+
+                #lightbox-title {
+                    font-weight: bold;
+                }
+
+                #lightbox-text {
+                    text-align: justify;
+                    line-height: 1.6;
+                }
+
+
+        </style>
+
+    </head>
+
+    <body id="top">
+        <header>
+            <div class="navbar">
+
+                <div class="logo">
+                    <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+                </div>
+
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="ais.html">AIS</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+                </ul>
+            </nav>
+            </div>
+
+        </header>
+        <main>
+            <!-- Hero section -->
+
+            <section class="hero-section">
+
+                <video class="hero-video" autoplay muted loop playsinline>
+                <source src="Videos/galleryherovid.mp4" type="video/mp4">
+                 </video>
+                    <div class="hero-content">
+
+                        <h1>Ocean in Focus</h1>
+                        <p><strong> is a collection of images that highlight both the beauty and the fragility of the ocean.
+                            A collection of pictures that showcase the topics discussed in this webpage.
+                        </strong></p>
+                    </div>
+
+            </section>
+
+            <!--Gallery section-->
+
+            <section class="gallery-section">
+                <div class="gallery-title">
+                    <h2>Explore the Ocean</h2>
+                </div>
+
+                <div class="gallery-grid">
+
+                    <div class="gallery-item">
+                        <img src="Images/great-barrier-reef-2.jpg" alt="An image of the Great Barrier Reef located in Australia" class="gallery-img" 
+                        data-title="The Great Barrier Reef" data-description="Situated along the northeastern coast of Australia, the Great Barrier Reef extends for over 2,300 kilometres and is home to more than 9,000 known species.
+                        Visible even from space, it attracts approximately 1.6 million visitors each year, making it a key part of Australia’s tourism industry.
+                        Beyond its economic value, the reef is vital for its rich biodiversity, consisting of around 3,000 individual coral reef systems."
+                        onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/coralgallery.jpg" alt="An image of a healthy coral reef teeming with fish."  class="gallery-img"
+                        data-title="Healthy Coral Reef" data-description="Coral reefs are among the most diverse ecosystems on Earth, supporting thousands of marine species.
+                        These vibrant habitats provide shelter, breeding grounds, and food for fish and other organisms.
+                        However, they are highly sensitive to rising ocean temperatures and pollution, making their conservation essential."
+                        onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/industrial-gallery.jpg" alt="An image of a school of fish caught due to industrial fishing" class="gallery-img"
+                        data-title="Industrial Fishing Impact" data-description="Large-scale industrial fishing operations can capture huge volumes of fish in a single haul.
+                        While efficient, this method often leads to overfishing and bycatch, where unintended species are caught.
+                        This disrupts marine ecosystems and threatens the balance of ocean life." 
+                        onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/factorywastegallery.jpg" alt="An image of hazardous factory waste being dumped into the ocean" class="gallery-img" 
+                         data-title="Ocean Pollution from Industry" data-description="Industrial waste released into the ocean introduces harmful chemicals and toxins into marine environments.
+                        These pollutants can damage habitats, poison marine life, and enter the food chain.
+                        Reducing waste discharge is critical to protecting ocean ecosystems."
+                         onclick="openLightbox(this)">
+
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/crabpilegallery.jpg" alt="An image of thousands of crabs being caught due to industrial fishing" class="gallery-img" 
+                         data-title ="Overharvesting Marine Life" data-description="The large-scale capture of species like crabs can lead to population decline if not properly managed.
+                        Unsustainable fishing practices disrupt food chains and reduce biodiversity.
+                        Responsible fishing methods are necessary to maintain ocean health."
+                         onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/plasticgallery.jpg" alt="An image of a fish trapped in plastic" class="gallery-img" 
+                         data-title="Plastic Pollution in the Ocean" data-description="Marine animals often mistake plastic for food or become entangled in it.
+                        This can lead to injury, starvation, or death.
+                        Plastic pollution is one of the biggest threats to ocean life, highlighting the need for global action." 
+                         onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/turtlegallery.jpg" alt="An image of a turtle swimming underwater" class="gallery-img" 
+                        data-title="Sea Turtle in Its Natural Habitat" data-description="Sea turtles play an important role in maintaining healthy marine ecosystems.
+                        They help control jellyfish populations and support seagrass growth.
+                        However, they are endangered due to pollution, habitat loss, and accidental capture in fishing gear." 
+                         onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/coral3.jpg" alt="An image of a healthy coral reef full of life that gives a home to various fish" class="gallery-img" 
+                        data-title="Biodiverse Coral Ecosystem" data-description="Coral reefs provide shelter and protection for countless marine species.
+                        They act as nurseries for young fish and contribute to ocean biodiversity.
+                        Preserving these ecosystems is vital for both marine life and coastal communities."
+                         onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/dolphingallery.jpg" alt="An image of a dolphin swimmming underwater" class="gallery-img"
+                        data-title="Dolphins in the Ocean" data-description="Dolphins are intelligent marine mammals known for their social behavior and communication skills.
+                        They are indicators of a healthy ocean environment.
+                        Threats such as pollution and fishing nets can impact their survival."
+                          onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/fishermengallery.jpg" alt="An image of fishermen unloading their catch" class="gallery-img"
+                        data-title="Fishing Communities and Livelihoods" data-description="Fishing provides income and food security for millions of people worldwide.
+                        However, unsustainable practices can deplete fish stocks.
+                        Balancing economic needs with conservation is essential for long-term sustainability."
+                        onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/jellyfishgallery.jpg" alt="An image of jellyfish swimming" class="gallery-img"
+                         data-title="Jellyfish in Marine Ecosystems" data-description="Jellyfish are simple yet important organisms in ocean food webs.
+                        They serve as both predators and prey in marine environments.
+                        Changes in ocean conditions can lead to population imbalances."
+                          onclick="openLightbox(this)">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="Images/octopus.jpg" alt="An image of an octopus swimming" class="gallery-img"
+                         data-title="Octopus Adaptations" data-description="Octopuses are highly intelligent creatures known for their ability to camouflage and solve problems.
+                        They play a key role as predators in marine ecosystems.
+                        Their survival depends on healthy ocean habitats."
+                        onclick="openLightbox(this)">
+                    </div>
+                    
+                </div>
+
+
+                <div id="lightbox" class="lightbox" onclick="closeOnOverlay(event)">
+                    <div class="extended-view-card">
+                    
+                    <img id="lightbox-img" src="Images/coralgallery.jpg" alt="gallery preview">
+
+                    <!-- This is the 'Image Section' that will change color -->
+                    <div class="extended-info" id="extended-info">
+                        <div class="controls">
+                            <button onclick="changeSectionBg('#e0f2f1')">Teal</button>
+                            <button onclick="changeSectionBg('#DFC5FE')">Lavendar</button>
+                            <button onclick="changeFont('1.2rem')">Larger Font</button>
+                            <button onclick="changeFont('1rem')">Reset Font</button>
+                        </div>
+
+                        <h2 id="lightbox-title">Image Preview</h2>
+                        <p id="lightbox-text"></p>
+
+                        <button class="close-action-btn" onclick="closeLightbox()">
+                            <span>&times;</span> Close
+                        </button>
+
+                        
+                    </div>
+
+  
+                </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>A student website dedicated to SDG 14: Life Below Water.
+                    Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+                        <li><a href="validation_ST1.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+        <a href="#top" class="go-to-top">↑</a>
+
+         
+
+            <script>
+
+                const images = document.querySelectorAll(".gallery-img");
+                const lightbox = document.getElementById("lightbox");
+                const lbImg = document.getElementById("lightbox-img");
+                const lbTitle = document.getElementById("lightbox-title");
+                const lbText = document.getElementById("lightbox-text");
+                const infoSection = document.getElementById("extended-info");
+
+                // 1. Hover Interaction Logic
+                images.forEach(img => {
+                    img.addEventListener("mouseenter", () => {
+                        img.style.transform = "scale(1.05)";
+                    });
+                    img.addEventListener("mouseleave", () => {
+                        img.style.transform = "scale(1)";
+                    });
+                });
+
+                // 2. Open Lightbox and Populate Correct Info
+                function openLightbox(img) {
+                    lightbox.style.display = "flex";
+                    lbImg.src = img.src;
+
+                    lbTitle.innerText = img.getAttribute("data-title");
+
+                    // Pulling from data-description attribute
+                    
+                    const description = img.getAttribute("data-description");
+                    lbText.innerText = description ? description : "No additional information available for this image.";
+                }
+
+                function closeLightbox() {
+                    lightbox.style.display = "none";
+                }
+
+                // 3. User Customization - Change BACKGROUND OF IMAGE SECTION ONLY
+                function changeSectionBg(color) {
+                    infoSection.style.backgroundColor = color;
+                }
+
+                // 4. User Customization - Font Controls
+                function changeFont(size) {
+                    lbText.style.fontSize = size;
+                }
+
+                // Close if clicking background
+                lightbox.addEventListener("click", function(e) {
+                    if (e.target === lightbox) closeLightbox();
+                });
+
+
+  
+            </script>
+
+    </body>
+</html>

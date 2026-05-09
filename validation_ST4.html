@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Evidence — Ilavanche Senthilkumar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 12px; border-top: 4px solid rgb(116, 203, 189); box-shadow: 0 4px 14px rgba(26,45,90,0.08); }
+        .container { display: flex; gap: 20px; max-width: 1200px; margin: auto; padding: 20px; }
+        main { flex: 3; }
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card { 
+            background:#FFFFFF; 
+            border-radius:22px;
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+            padding:1.8rem; 
+            border-top:4px solid #7DD8C8; 
+        }
+
+        .aside-card h3 {
+            font-family:'Playfair Display',serif;
+            color:#1A2D5A;
+            font-size:1.05rem;
+            margin-bottom:1.1rem;
+            padding-bottom:0.6rem;
+            border-bottom:2px solid rgba(125,216,200,0.15);
+        }
+
+        .validation-img { width: 100%; border: 1px solid #eee; border-radius: 10px; margin: 15px 0; display: block; }
+        .nav-ul { 
+            list-style:none; 
+            margin:0; }
+
+        .nav-ul > li {
+            font-weight:700;
+            color:#1A2D5A;
+            font-size:0.78rem;
+            text-transform:uppercase;
+            letter-spacing:0.8px;
+            margin-top:1rem;
+            margin-bottom:0.2rem;
+        }
+
+        .nav-ul ul { 
+            list-style:none; 
+            margin:0 0 0 0.4rem;
+         }
+
+        .nav-ul ul li { 
+            margin:0.15rem 0; 
+        }
+
+        .nav-ul a {
+            color:#1ea4c5;
+            text-decoration:none;
+            font-size:0.82rem;
+            font-weight:500;
+            display:block;
+            padding:4px 9px;
+            border-radius:8px;
+        }
+
+        .nav-ul a:hover {
+            background:rgba(125,216,200,0.15);
+            color:#1A2D5A;
+        }
+                   .top {
+             text-align:right; 
+             margin-top:1.5rem;
+         }
+                .top a {
+                background:#1A2D5A; 
+                color:#fff; 
+                padding:0.5rem 1.4rem;
+                border-radius:30px; 
+                font-weight:600;
+                font-size:0.84rem; 
+                text-decoration:none; 
+                display:inline-block;
+                transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1.1); 
+            }
+        .top a:hover {
+             background: #1ea4c5; 
+             transform:translateY(-2px); 
+        }
+    </style>
+</head>
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section style="text-align: center; padding: 30px;">
+    <h2>Validation Reports: Ilavanche Senthilkumar (Student 04)</h2>
+</section>
+
+<div class="container">
+    <main>
+        <section class="card" id="profileVal">
+            <h2>User Profile Validation Report</h2>
+            <p>I ran the User Profile through the W3C validator to ensure my JavaScript logic and complex form structures were valid HTML5. I initially had an issue with duplicate IDs in the summary output sections, which I fixed to ensure screen reader compatibility. The final report shows zero errors.</p> 
+            <img src="Images/userprofilevalidation.png" alt="User Profile Validation Evidence" class="validation-img">
+            <h3>Back to Page Editor</h3>
+            <p><a href="pageEditor_ST4.html#profile">Page Editor — Profile Section</a></p>
+        </section>
+
+        <section class="card" id="sitemapVal">
+            <h2>Sitemap (SVG) Validation Report</h2>
+            <p>The SVG sitemap was validated to ensure the graphics were well-formed XML. I focused on ensuring the viewBox and coordinate systems were correctly defined so the map remains responsive without distorting the connector lines.</p>
+            <img src="Images/sitemapvalidation.png" alt="Sitemap SVG Validation Evidence" class="validation-img">
+            <h3>Back to Page Editor</h3>
+            <p><a href="pageEditor_ST4.html#sitemap">Page Editor — Sitemap Section</a></p>
+        </section>
+
+        <section class="card" id="contentVal">
+            <h2>Biodiversity Content Page Validation Report</h2>
+            <p>For the Biodiversity page, the validator identified a heading hierarchy skip (skipping from H1 to H3). I corrected this by introducing proper H2 sub-headers for the "Engineers" and "Five Oceans" sections. All endangered species images now pass the accessibility audit for alt text.</p>
+            <img src="Images/content4validation.png" alt="Biodiversity Content Validation Evidence" class="validation-img">
+            <h3>Back to Page Editor</h3>
+            <p><a href="pageEditor_ST4.html#content">Page Editor — Content Section</a></p>
+        </section>
+
+<p class="top"><a href="#top">Go to top</a></p>    
+</main>
+
+    <aside>
+        <div class="aside-card">
+            <h3>Pages Validated:</h3>
+            <ul class="nav-ul">
+                <li>Student 4 - Ilavanche Senthilkumar
+                    <ul>
+                        <li><a href="#profileVal">User Profile</a></li>
+                        <li><a href="#sitemapVal">Sitemap</a></li>
+                        <li><a href="#contentVal">Content Page</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+                        <li><a href="validation_ST4.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+</body>
+</html>

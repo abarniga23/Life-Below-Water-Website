@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile — OceanSpark</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --navy: #1A2D5A;
+            --teal: #7DD8C8;
+            --blue: #1ea4c5;
+            --bg:   rgba(109, 231, 255, 0.10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* Main area background matches site aqua tint */
+        main {
+            padding: 0 0 80px;
+            min-height: 100vh;
+            background: var(--bg);
+        }
+
+        /* Central column */
+        .profile-container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px 0;
+        }
+
+
+        /* ── PROGRESS CARD ── */
+        .progress-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 20px rgba(26,45,90,0.08);
+            border-top: 4px solid var(--teal);
+        }
+
+        .progress-card h2 {
+            font-family: Georgia, serif;
+            color: var(--navy);
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+
+        .step-counter {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        /* Progress bar track */
+        .bar-track {
+            background: rgba(26,45,90,0.10);
+            height: 14px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        /* Progress bar fill — animated */
+        .bar-fill {
+            background: linear-gradient(90deg, var(--teal), var(--blue));
+            height: 100%;
+            width: 0%;
+            transition: width 0.6s ease;
+            border-radius: 8px;
+        }
+
+        /* Button row */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Primary button */
+        .btn-primary {
+            background: var(--teal);
+            color: var(--navy);
+            border: 2px solid var(--teal);
+            border-radius: 22px;
+            padding: 11px 28px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Secondary outline button */
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+            border-radius: 22px;
+            padding: 11px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        /* ── STEP CARDS GRID ── */
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .step-card {
+            background: #fff;
+            border: 2px solid #dce8f5;
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Hover effect — interactive indicator */
+        .step-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 6px 22px rgba(125,216,200,0.30);
+            transform: translateY(-4px);
+        }
+
+        .step-num {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+
+        .step-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 6px;
+        }
+
+        .step-card p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Completed step styling */
+        .step-card.done {
+            border-color: var(--teal);
+            background: linear-gradient(135deg, rgba(125,216,200,0.12), rgba(30,164,197,0.06));
+        }
+
+        .step-card.done .step-num { color: var(--blue); }
+
+        /* Skipped step styling */
+        .step-card.skipped {
+            border-color: #f0c040;
+            background: rgba(240,192,64,0.06);
+        }
+
+        .step-card.skipped .step-num { color: #b08000; }
+
+        /* Status badge on each card */
+        .step-status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-pending  { background: rgba(26,45,90,0.08); color: var(--navy); }
+        .badge-done     { background: rgba(125,216,200,0.28); color: #0a6e5e; }
+        .badge-skipped  { background: rgba(240,192,64,0.28); color: #7a5c00; }
+
+        /* ── PROFILE OUTPUT SECTIONS ──
+           Hidden by default; revealed progressively as steps complete */
+        #profile-output { display: none; }
+
+        .profile-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(26,45,90,0.07);
+            border-left: 5px solid var(--teal);
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Fade-in animation when profile sections appear */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-section h3 {
+            font-family: Georgia, serif;
+            font-size: 15px;
+            color: var(--navy);
+            margin: 0 0 18px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid rgba(125,216,200,0.35);
+            padding-bottom: 10px;
+        }
+
+        /* Key–value rows inside each profile section */
+        .profile-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            align-items: baseline;
+        }
+
+        .profile-label {
+            font-weight: 700;
+            color: var(--blue);
+            min-width: 140px;
+            flex-shrink: 0;
+        }
+
+        .profile-value { color: #333; }
+
+        /* Commitment badge highlight */
+        .commit-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--teal), var(--blue));
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Print button */
+        .print-btn {
+            width: 100%;
+            margin-top: 6px;
+            font-size: 15px;
+            padding: 14px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .step-grid { grid-template-columns: 1fr; }
+            .btn-row   { flex-direction: column; }
+            .profile-row { flex-direction: column; gap: 2px; }
+            .page-banner { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body id="top">
+
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+
+<main>
+
+    <!-- Full-width hero — sits outside the container, matches team.html hero -->
+    <div class="page-banner">
+        <h1>Your Ocean Action Profile</h1>
+        <p>Build your personal SDG 14 profile in three steps.<br>
+           You can skip any step and return to complete it later.</p>
+    </div>
+
+    <div class="profile-container">
+
+        <!-- Progress indicator card -->
+        <div class="progress-card">
+            <h2 id="pct-text">0% Completed</h2>
+            <p class="step-counter" id="step-counter">0 of 3 steps completed</p>
+            <!-- Animated progress bar -->
+            <div class="bar-track">
+                <div id="bar" class="bar-fill"></div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" id="action-btn" onclick="continueAuto()">Start Journey</button>
+                <button class="btn-secondary" onclick="clearAll()">Reset Profile</button>
+            </div>
+        </div>
+
+        <!-- Step cards — each clickable to run or revisit -->
+        <div class="step-grid">
+
+            <!-- Step 1 card -->
+            <div class="step-card" id="card-1"
+                 role="button"
+                 onclick="runStep(1)"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter')runStep(1)"
+                 aria-label="Step 1 — Personal Details. Click to begin.">
+                <div class="step-num">01</div>
+                <h3>Personal Details</h3>
+                <p>Your name, age, and location</p>
+                <span class="step-status badge-pending" id="badge-1">Pending</span>
+            </div>
+
+            <!-- Step 2 card -->
+            <div class="step-card" id="card-2"
+                 role="button"
+                 onclick="runStep(2)"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter')runStep(2)"
+                 aria-label="Step 2 — Ocean Interests. Click to begin.">
+                <div class="step-num">02</div>
+                <h3>Ocean Interests</h3>
+                <p>What ocean topics matter most to you</p>
+                <span class="step-status badge-pending" id="badge-2">Pending</span>
+            </div>
+
+            <!-- Step 3 card -->
+            <div class="step-card" id="card-3"
+                 role="button"
+                 onclick="runStep(3)"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter')runStep(3)"
+                 aria-label="Step 3 — Conservation Goals. Click to begin.">
+                <div class="step-num">03</div>
+                <h3>Conservation Goals</h3>
+                <p>Actions taken and future pledges</p>
+                <span class="step-status badge-pending" id="badge-3">Pending</span>
+            </div>
+
+        </div><!-- /step-grid -->
+
+        <!-- Profile output — hidden initially, sections revealed progressively -->
+        <div id="profile-output" aria-live="polite">
+
+            <!-- Step 1 output section (hidden until step 1 completed) -->
+            <div class="profile-section" id="output-s1" style="display:none;">
+                <h3>&#128100; Personal Details</h3>
+                <div class="profile-row">
+                    <span class="profile-label">Full Name:</span>
+                    <span class="profile-value" id="res-name">—</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Age:</span>
+                    <span class="profile-value" id="res-age">—</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Location:</span>
+                    <span class="profile-value" id="res-location">—</span>
+                </div>
+            </div>
+
+            <!-- Step 2 output section (hidden until step 2 completed) -->
+            <div class="profile-section" id="output-s2" style="display:none;">
+                <h3>&#127754; Ocean Interests</h3>
+                <div class="profile-row">
+                    <span class="profile-label">Primary Interest:</span>
+                    <span class="profile-value" id="res-interest">—</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Favourite Topic:</span>
+                    <span class="profile-value" id="res-topic">—</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Weekly Hours:</span>
+                    <span class="profile-value" id="res-time">—</span>
+                </div>
+            </div>
+
+            <!-- Step 3 output section (hidden until step 3 completed) -->
+            <div class="profile-section" id="output-s3" style="display:none;">
+                <h3>&#127807; Conservation Goals</h3>
+                <div class="profile-row">
+                    <span class="profile-label">Action Taken:</span>
+                    <span class="profile-value" id="res-done">—</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Future Goal:</span>
+                    <span class="profile-value" id="res-goal">—</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Commitment:</span>
+                    <span class="profile-value">
+                        <span class="commit-pill" id="res-commit">—</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Print button — shown once any section is visible -->
+            <button class="btn-primary print-btn"
+                    id="print-btn"
+                    style="display:none;"
+                    onclick="window.print()">
+                &#128438; Print My Profile
+            </button>
+
+        </div><!-- /profile-output -->
+
+    </div><!-- /profile-container -->
+</main>
+
+
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-about">
+            <div class="logo">
+                <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+            </div>
+            <p>A student website dedicated to SDG 14: Life Below Water.
+               Built by Team SPARK at the University of Westminster, 2025/26.</p>
+        </div>
+        <div class="footer-column">
+            <h3>PAGES</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>CONTENT</h3>
+            <ul>
+                <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                <li><a href="content_ST4.html">Biodiversity</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>INFO</h3>
+            <ul>
+                <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+                <li><a href="validation_ST4.html">Validation</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Team SPARK · University of Westminster · 4COSC011W
+    </div>
+</footer>
+
+
+<!-- Go to top button — HTML + CSS only (no JS), per spec -->
+<a href="#top" class="go-to-top" aria-label="Go to top of page">↑</a>
+
+<script>
+
+    let profileData = {
+        s1: { name: '', age: '', location: '' },
+        s2: { interest: '', topic: '', time: '' },
+        s3: { done: '', goal: '', commit: '' }
+    };
+
+    let stepStatus = [null, null, null];
+
+    let promptAnswered = [false, false, false,   /* step 1 */
+                          false, false, false,   /* step 2 */
+                          false, false, false];  /* step 3 */
+
+    function runStep(n) {
+
+        if (n === 1) {
+            /* Step 1 — Personal Details (3 prompts) */
+            let name = prompt(
+                'Step 1 of 3 — Personal Details\n\n' +
+                'What is your full name?\n\n' +
+                '(Press Cancel to skip this entire step and return later)'
+            );
+            /* Cancelling the FIRST prompt skips the whole step */
+            if (name === null) { markSkipped(1); return; }
+
+            let age = prompt(
+                'Step 1 of 3 — Personal Details\n\n' +
+                'How old are you?\n\n' +
+                '(Press Cancel to skip this question)'
+            );
+            let location = prompt(
+                'Step 1 of 3 — Personal Details\n\n' +
+                'What city or country are you based in?\n\n' +
+                '(Press Cancel to skip this question)'
+            );
+
+            /* Store values; record whether each prompt was answered */
+            profileData.s1.name     = (name     !== null && name.trim()     !== '') ? name.trim()     : '';
+            profileData.s1.age      = (age      !== null && age.trim()      !== '') ? age.trim()      : '';
+            profileData.s1.location = (location !== null && location.trim() !== '') ? location.trim() : '';
+
+            /* Update prompt-level answered flags (indices 0-2) */
+            promptAnswered[0] = profileData.s1.name     !== '';
+            promptAnswered[1] = profileData.s1.age      !== '';
+            promptAnswered[2] = profileData.s1.location !== '';
+
+            markDone(1);
+            revealSection('output-s1');
+            populateSection1();
+        }
+
+        else if (n === 2) {
+            /* Step 2 — Ocean Interests (3 prompts) */
+            let interest = prompt(
+                'Step 2 of 3 — Ocean Interests\n\n' +
+                'What is your primary interest in ocean conservation?\n' +
+                '(e.g. coral reefs, plastic pollution, sustainable fishing)\n\n' +
+                '(Press Cancel to skip this entire step and return later)'
+            );
+            if (interest === null) { markSkipped(2); return; }
+
+            let topic = prompt(
+                'Step 2 of 3 — Ocean Interests\n\n' +
+                'Which ocean topic would you most like to learn more about?\n\n' +
+                '(Press Cancel to skip this question)'
+            );
+            let time = prompt(
+                'Step 2 of 3 — Ocean Interests\n\n' +
+                'How many hours per week can you dedicate to ocean conservation?\n\n' +
+                '(Press Cancel to skip this question)'
+            );
+
+            profileData.s2.interest = (interest !== null && interest.trim() !== '') ? interest.trim() : '';
+            profileData.s2.topic    = (topic    !== null && topic.trim()    !== '') ? topic.trim()    : '';
+            profileData.s2.time     = (time     !== null && time.trim()     !== '') ? time.trim() + ' hrs / week' : '';
+
+            /* Update prompt-level answered flags (indices 3-5) */
+            promptAnswered[3] = profileData.s2.interest !== '';
+            promptAnswered[4] = profileData.s2.topic    !== '';
+            promptAnswered[5] = profileData.s2.time     !== '';
+
+            markDone(2);
+            revealSection('output-s2');
+            populateSection2();
+        }
+
+        else if (n === 3) {
+            /* Step 3 — Conservation Goals (3 prompts) */
+            let done = prompt(
+                'Step 3 of 3 — Conservation Goals\n\n' +
+                'Describe one action you have already taken to help protect the ocean.\n' +
+                '(e.g. joined a beach cleanup, switched to reusables)\n\n' +
+                '(Press Cancel to skip this entire step and return later)'
+            );
+            if (done === null) { markSkipped(3); return; }
+
+            let goal = prompt(
+                'Step 3 of 3 — Conservation Goals\n\n' +
+                'What is one future conservation goal you want to achieve?\n\n' +
+                '(Press Cancel to skip this question)'
+            );
+            let commit = prompt(
+                'Step 3 of 3 — Conservation Goals\n\n' +
+                'Type COMMIT to pledge your support for SDG 14: Life Below Water.\n' +
+                '(Press Cancel or type anything else to leave as "In Progress")'
+            );
+
+            profileData.s3.done   = (done !== null && done.trim() !== '') ? done.trim() : '';
+            profileData.s3.goal   = (goal !== null && goal.trim() !== '') ? goal.trim() : '';
+            /* Commitment: meaningful value always stored — counts as answered */
+            profileData.s3.commit = (commit !== null && commit.trim().toUpperCase() === 'COMMIT')
+                                    ? '✔ Committed to SDG 14'
+                                    : 'In Progress';
+
+            /* Update prompt-level answered flags (indices 6-8) */
+            promptAnswered[6] = profileData.s3.done !== '';
+            promptAnswered[7] = profileData.s3.goal !== '';
+            /* Commit prompt always counts as answered — user engaged with it */
+            promptAnswered[8] = commit !== null;
+
+            markDone(3);
+            revealSection('output-s3');
+            populateSection3();
+        }
+
+        updateProgress();
+        updatePrintBtn();
+    }
+
+    /* ── MARK A STEP AS VISITED/COMPLETED (DOM manipulation) ── */
+    function markDone(n) {
+        stepStatus[n - 1] = true;
+        document.getElementById('card-' + n).className = 'step-card done';
+        let badge = document.getElementById('badge-' + n);
+        badge.className = 'step-status badge-done';
+        badge.innerText = '✔ Completed';
+    }
+
+    /* ── MARK AN ENTIRE STEP AS SKIPPED (first prompt cancelled) ── */
+    function markSkipped(n) {
+        stepStatus[n - 1] = false;
+        /* All 3 prompts for this step count as unanswered */
+        let base = (n - 1) * 3;
+        promptAnswered[base]     = false;
+        promptAnswered[base + 1] = false;
+        promptAnswered[base + 2] = false;
+
+        document.getElementById('card-' + n).className = 'step-card skipped';
+        let badge = document.getElementById('badge-' + n);
+        badge.className = 'step-status badge-skipped';
+        badge.innerText = 'Skipped — click to revisit';
+        updateProgress();
+    }
+
+    /* ── REVEAL A PROFILE SECTION (progressive display) ── */
+    function revealSection(id) {
+        let section = document.getElementById(id);
+        if (section) section.style.display = 'block';
+        /* Show outer wrapper once at least one section exists */
+        document.getElementById('profile-output').style.display = 'block';
+    }
+
+    /* ── HELPER: show a profile row only if a value was provided ──
+       Spec: "Skipped information must not appear in the profile output" */
+    function setRow(valueId, value) {
+        let el  = document.getElementById(valueId);
+        let row = el.closest('.profile-row');
+        if (!value || value === '') {
+            row.style.display = 'none';   /* hide — skipped info must not appear */
+        } else {
+            row.style.display = '';
+            el.innerText = value;
+        }
+    }
+
+    /* ── POPULATE STEP 1 OUTPUT ── */
+    function populateSection1() {
+        setRow('res-name',     profileData.s1.name);
+        setRow('res-age',      profileData.s1.age);
+        setRow('res-location', profileData.s1.location);
+    }
+
+    /* ── POPULATE STEP 2 OUTPUT ── */
+    function populateSection2() {
+        setRow('res-interest', profileData.s2.interest);
+        setRow('res-topic',    profileData.s2.topic);
+        setRow('res-time',     profileData.s2.time);
+    }
+
+    /* ── POPULATE STEP 3 OUTPUT ── */
+    function populateSection3() {
+        setRow('res-done', profileData.s3.done);
+        setRow('res-goal', profileData.s3.goal);
+        /* Commitment pill always shown — it carries a meaningful value either way */
+        document.getElementById('res-commit').innerText = profileData.s3.commit;
+    }
+
+    function updateProgress() {
+        let answeredCount = promptAnswered.filter(Boolean).length;  /* 0–9 */
+        let percent       = Math.round((answeredCount / 9) * 100);
+
+        let doneSteps    = stepStatus.filter(s => s === true).length;
+        let skippedSteps = stepStatus.filter(s => s === false).length;
+        let pendingSteps = stepStatus.filter(s => s === null).length;
+
+        /* Update bar width and percentage text */
+        document.getElementById('bar').style.width    = percent + '%';
+        document.getElementById('pct-text').innerText = percent + '% Completed';
+
+        /* Step counter describes overall step state; percentage reflects actual answers */
+        let counterText = doneSteps + ' of 3 steps visited';
+        if (skippedSteps > 0) {
+            counterText += ' · ' + skippedSteps + ' skipped (click card to revisit)';
+        }
+        counterText += ' · ' + answeredCount + '/9 questions answered';
+        document.getElementById('step-counter').innerText = counterText;
+
+        /* Update action button label */
+        let allHandled = pendingSteps === 0;
+        let btn = document.getElementById('action-btn');
+
+        if (answeredCount === 9) {
+            /* Every prompt answered — fully complete */
+            btn.innerText     = 'Profile Complete!';
+            btn.disabled      = true;
+            btn.style.opacity = '0.6';
+        } else if (allHandled && skippedSteps > 0) {
+            /* All steps visited but some questions were skipped */
+            btn.innerText     = 'Revisit Skipped Steps';
+            btn.disabled      = false;
+            btn.style.opacity = '1';
+        } else {
+            btn.innerText     = 'Continue';
+            btn.disabled      = false;
+            btn.style.opacity = '1';
+        }
+    }
+
+    /* ── AUTO-ADVANCE: finds next pending or skipped step ── */
+    function continueAuto() {
+        /* First: find next pending (null) step */
+        let nextPending = stepStatus.indexOf(null);
+        if (nextPending !== -1) { runStep(nextPending + 1); return; }
+
+        /* Second: revisit first whole-step-skipped (false) step */
+        let nextSkipped = stepStatus.indexOf(false);
+        if (nextSkipped !== -1) { runStep(nextSkipped + 1); }
+    }
+
+    /* ── SHOW / HIDE PRINT BUTTON ── */
+    function updatePrintBtn() {
+        let anyDone = stepStatus.some(s => s === true);
+        document.getElementById('print-btn').style.display = anyDone ? 'block' : 'none';
+    }
+
+    /* ── RESET EVERYTHING ── */
+    function clearAll() {
+        if (!confirm('Reset your profile? All entered data will be cleared.')) return;
+
+        /* Reset data object */
+        profileData = {
+            s1: { name: '', age: '', location: '' },
+            s2: { interest: '', topic: '', time: '' },
+            s3: { done: '', goal: '', commit: '' }
+        };
+        stepStatus     = [null, null, null];
+        promptAnswered = [false, false, false,
+                          false, false, false,
+                          false, false, false];
+
+        /* Reset progress UI */
+        document.getElementById('bar').style.width    = '0%';
+        document.getElementById('pct-text').innerText = '0% Completed';
+        document.getElementById('step-counter').innerText = '0 of 3 steps visited · 0/9 questions answered';
+
+        /* Reset action button */
+        let btn = document.getElementById('action-btn');
+        btn.innerText     = 'Start Journey';
+        btn.disabled      = false;
+        btn.style.opacity = '1';
+
+        /* Reset step cards to pending state */
+        for (let i = 1; i <= 3; i++) {
+            document.getElementById('card-' + i).className = 'step-card';
+            let badge = document.getElementById('badge-' + i);
+            badge.className = 'step-status badge-pending';
+            badge.innerText = 'Pending';
+        }
+
+        /* Reset all profile-row visibility so they re-appear on next run */
+        document.querySelectorAll('.profile-row').forEach(function(row) {
+            row.style.display = '';
+        });
+
+        /* Hide all profile output sections */
+        ['output-s1', 'output-s2', 'output-s3'].forEach(function(id) {
+            document.getElementById(id).style.display = 'none';
+        });
+        document.getElementById('profile-output').style.display = 'none';
+        document.getElementById('print-btn').style.display = 'none';
+    }
+
+</script>
+
+</body>
+</html>

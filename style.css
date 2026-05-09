@@ -1,0 +1,516 @@
+/* ============================================================
+   OceanSpark — Global Stylesheet
+   Team SPARK · University of Westminster · 4COSC011W
+   ============================================================ */
+
+
+/* --- 1. Global Reset --- */
+body {
+    background-color: rgba(109, 231, 255, 0.27);
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+
+/* --- 2. Navigation Bar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1A2D5A;
+    padding: 15px 8%;
+}
+
+.logo img {
+    display: block;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 35px;
+}
+
+nav ul li a {
+    border-radius: 20px;
+    border: 2px solid #7DD8C8;
+    color: white;
+    padding: 10px 22px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Hover state */
+nav ul li a:hover {
+    background-color: #7DD8C8;
+    color: #1A2D5A;
+}
+
+/* Active page state */
+nav ul li a.active {
+    background: #1ea4c5;
+    border-color: #1ea4c5;
+    color: white;
+}
+
+
+/* --- 3. Card Styles (shared across pages) --- */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    overflow: hidden;
+}
+
+.card h2, .card h3 {
+    color: #1A2D5A;
+    margin-top: 0;
+}
+
+.card p {
+    color: #444;
+    line-height: 1.6;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+
+/* --- 4. Button Styles --- */
+.btn {
+    display: inline-block;
+    background-color: #1A2D5A;
+    color: #ffffff;
+    border: 2px solid #1A2D5A;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #7DD8C8;
+    border-color: #7DD8C8;
+    color: #1A2D5A;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #1A2D5A;
+    border: 2px solid #1A2D5A;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #1A2D5A;
+    color: #ffffff;
+}
+
+
+/* --- 5. Image Styles --- */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.img-rounded {
+    border-radius: 8px;
+}
+
+.img-shadow {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- 6. Go To Top Button --- */
+.go-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    background-color: #7DD8C8; 
+    color: #1A2D5A;
+    text-decoration: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.go-to-top:hover {
+    background-color: #1ea4c5;; 
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* --- 7. Footer --- */
+.footer {
+    background: #1A2D5A;
+    color: #ddd;
+    padding: 50px 10%;
+    font-family: sans-serif;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer h3 {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer ul li {
+    margin-bottom: 8px;
+}
+
+.footer ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer ul li a:hover {
+    color: #7DD8C8;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* --- 8. Page Banner Hero (gradient banner used on Feedback, Profile, Team) --- */
+.page-banner {
+    background: linear-gradient(to top, #7DD8C8, #1A2D5A);
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 24px;
+    border-top: 1px solid #7DD8C8;
+}
+
+.page-banner h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.page-banner p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.75;
+}
+
+
+/* --- 9. Video Hero (used on Home, Gallery, AIS, Content pages) --- */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Dark overlay so text stays readable over video backgrounds */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.40);
+    z-index: 1;
+}
+
+
+/* --- 10. Content Page Layout (shared by all four content_ST*.html pages) --- */
+
+/* Full-width content hero with video background */
+.content-hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.content-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding: 48px 20px;
+    max-width: 720px;
+}
+
+.content-hero-inner h1 {
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(30px, 5vw, 56px);
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.1;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+.content-hero-inner p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* Two-column layout: sticky sidebar + scrollable content */
+.content-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    gap: 44px;
+}
+
+/* Sticky sidebar navigation */
+.content-sidebar {
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 24px rgba(100, 130, 220, 0.13);
+    border-top: 4px solid #7B9CFF;
+}
+
+.sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #00305a;
+    margin-bottom: 14px;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 2px;
+}
+
+.sidebar-nav a {
+    display: block;
+    color: #5570CC;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-left: 3px solid transparent;
+    border-radius: 0 6px 6px 0;
+    transition: all 0.2s;
+}
+
+.sidebar-nav a:hover {
+    color: #8bccf7;
+    border-left-color: #8bc7f7;
+    background: #f0fffd;
+}
+
+/* Main page title inside content area */
+.content-page-title {
+    font-family: Georgia, serif;
+    font-weight: 900;
+    color: #1A2D5A;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+/* Introductory paragraph below page title */
+.content-intro {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #4A5568;
+    margin-bottom: 8px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid #C4DEFF;
+}
+
+/* Individual topic sections */
+.content-section {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(100, 130, 220, 0.15);
+    margin-bottom: 32px;
+}
+
+.content-section h2 {
+    font-family: Georgia, serif;
+    font-weight: 900;
+    color: #1A2D5A;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+/* Text-and-image grid inside sections */
+.section-grid {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 34px;
+    align-items: start;
+}
+
+.section-grid p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #4A5568;
+}
+
+/* Fixed-height image container in sections */
+.section-img {
+    border-radius: 14px;
+    
+    height: 210px;
+    box-shadow: 0 6px 20px rgba(100, 130, 220, 0.18);
+}
+
+.section-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Callout / highlight box */
+.highlight-box {
+    background: linear-gradient(135deg, #EEF4FF, #E8FFF9);
+    border-left: 4px solid #7B9CFF;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: #2A4080;
+    line-height: 1.7;
+}
+
+/* Bulleted list style used in content sections */
+.styled-list {
+    list-style: disc;
+    padding: 0;
+    margin: 14px 0;
+}
+
+.styled-list li {
+    padding: 8px 0 8px 24px;
+    position: relative;
+    font-size: 14px;
+    color: #4A5568;
+    line-height: 1.6;
+    border-bottom: 1px solid #F0F4FF;
+}
+
+
+/* --- 11. Responsiveness --- */
+@media (max-width: 1024px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul li {
+        margin: 5px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .content-sidebar {
+        position: static;
+    }
+
+    .section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li a {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Home Page - OceanSpark</title>
+        <link rel="stylesheet" href="style.css">
+
+        <style>
+
+             .hero-section {
+                min-height: 600px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 20, 50, 0.55);
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 1;
+                padding: 48px 20px;
+                max-width: 720px;
+            }
+
+            .hero-content h1 {
+                font-family: Georgia, serif;
+                font-size: clamp(30px, 5vw, 56px);
+                font-weight: 900;
+                color: white;
+                margin-bottom: 16px;
+                line-height: 1.1;
+                text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+            }
+
+            .hero-content p {
+                color: rgba(255,255,255,0.88);
+                font-size: 17px;
+                line-height: 1.75;
+                max-width: 580px;
+                margin: 0 auto;
+            }
+
+
+            .content-cards {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+                padding: 0 5% 40px; 
+                max-width: 1400px;  
+                margin: 0 auto;    
+            }
+
+
+            .card {
+                background-color: #d6f8ff;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 20px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                transition: transform 0.3s ease;
+                text-align: left; 
+                display: flex;
+                flex-direction: column;
+            }
+
+
+            .card h2 {
+                font-family: Georgia, serif;
+                color: #1A2D5A;
+                font-size: 20px;
+                margin-bottom: 20px;
+                border-left: 5px solid #7DD8C8;
+                padding-left: 15px;
+            }
+
+            .card p, ol, ul {
+                line-height: 1.8;
+                color: #444;
+                font-size: 16px;
+            }
+            .card ul {
+                padding-left: 20px;
+                margin-top: 15px;
+            }
+
+            .card:hover {
+                transform: translateY(-5px); /* Requirement: Visual feedback */
+            }
+
+            .card img {
+                width: 100%;
+                height: auto;
+                border-radius: 4px;
+                object-fit: cover;
+                margin-bottom: 15px;
+            }
+
+            .mission-wrapper {
+                background: white;
+                margin: 40px 8%;          
+                padding: 20px 30px;      
+                border-radius: 16px;     
+                box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            }
+
+            /*explore section*/
+
+            .explore {
+                padding: 50px 10%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .explore-wrapper {
+                background: white;
+                margin: 40px 8%;
+                padding: 20px 30px;
+                border-radius: 16px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            }
+
+            .explore-cards {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+
+            .explore-card {
+                background: #d6f8ff;
+                padding: 20px;
+                border-radius: 20px;
+                transition: 0.3s;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            }
+
+            .explore-card h3 {
+                font-family: Georgia, serif;
+                color: #1A2D5A;
+                font-size: 20px;
+                margin-bottom: 20px;
+                border-left: 5px solid #7DD8C8;
+                padding-left: 15px;
+            }
+
+            .explore-card p {
+                line-height: 1.8;
+                color: #444;
+                font-size: 16px;
+            }
+
+            
+
+
+            .explore-card:hover {
+                transform: translateY(-8px);
+            }
+
+            .explore-card a {
+                display: inline-block;
+                margin-top: 10px;
+                color: #1ea4c5;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .explore-card a:hover {
+                text-decoration: underline;
+            }
+
+            .mission-text {
+                padding: 20px 8%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .pre-title {
+                color: #4d5fff;
+                font-size: 12px;
+            }
+
+            .subtitle {
+                max-width: 600px;
+                color: #555;
+                margin: 0 auto 30px;
+            }
+
+            /* Image inside explore cards */
+            .explore-card img {
+                width: 100%;
+                height: 160px;
+                object-fit: cover;
+                border-radius: 12px;
+                margin-bottom: 16px;
+            }
+
+
+        </style>
+
+    </head>
+
+    <body id="top">
+        <header>
+            <div class="navbar">
+
+                <div class="logo">
+                    <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+                </div>
+
+            <nav>
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">AIS</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+                </ul>
+            </nav>
+            </div>
+
+        </header>
+        <main>
+            <!-- Hero section -->
+
+            <section class="hero-section">
+                
+                <video class="hero-video" autoplay muted loop playsinline>
+                <source src="Videos/homeherovid.mp4" type="video/mp4">
+                 </video>
+
+                <div class="hero-content">
+                    <h1>Life Below Water</h1>
+                    <p>Our oceans cover 71% of the planet and sustain all life on Earth — yet they have never been more at risk. Explore what SDG 14 means, why it matters, and how you can take action today.</p>
+                </div>
+            </section>
+
+            <div class="mission-wrapper">
+
+            <!--Our Mission section-->
+
+            <section class="mission-text">
+                <h1>Our Mission</h1>
+                <p class="pre-title">WHY IT MATTERS</p>
+                <p class="subtitle">We're not just talking about the problem — we're showing how students, communities, and individuals can take real action today.
+                </p>
+                </section>
+            
+
+            <!-- Card Section -->
+
+             <section class="content-cards">
+                <div class="card">
+                    <img src="Images/coralhomepage.jpg" alt="An image of a health coral reef">
+                    <h2>Coral Reefs are Dying</h2>
+                    <p>Coral reefs support 25% of all marine life. Rising ocean temperatures are causing mass bleaching events at unprecedented rates.</p>
+                    <ul>
+                        <li>Reduce your carbon footprint</li>
+                        <li>Support reef restoration charities</li>
+                        <li>Avoid reef-damaging sunscreens</li>
+                    </ul>
+
+                </div>
+
+                <div class="card">
+                    <img src="Images/ifhomepage.jpg" alt="An image industrial fishing boats that have gathered together">
+                    <h2>OverFishing is Devastating</h2>
+                    <p>One third of global fish stocks are being harvested at unsustainable levels, threatening livelihoods and marine food chains worldwide.</p>
+                    <ul>
+                        <li>Look for MSC certified seafood</li>
+                        <li>Reduce fish consumption</li>
+                        <li>Support sustainable fishing policies</li>
+                    </ul>
+
+                </div>
+
+                <div class="card">
+                    <img src="Images/whalehomepage.jpg" alt="An image a whale swimming in the ocean">
+                    <h2>Marine Biodiversity Under Threat</h2>
+                    <p>Over 1,000 marine species face extinction. Habitat loss and overfishing are pushing entire ecosystems to the brink of collapse.</p>
+                    <ul>
+                        <li>Choose sustainable seafood</li>
+                        <li>Support marine protected areas</li>
+                        <li>Spread awareness in your community</li>
+                    </ul>
+
+                </div>
+
+                <div class="card">
+                    <img src="Images/pphomepage.jpg" alt="An image of plastic pollution that has washed ashore from the ocean">
+                    <h2>Plastic Pollution Crisis</h2>
+                    <p>Single-use plastics make up 80% of ocean debris. Microplastics have been found in the deepest ocean trenches on Earth.</p>
+                    <ul>
+                        <li>Switch to reusable alternatives</li>
+                        <li>Join local beach cleanups</li>
+                        <li>Pressure brands to reduce packaging</li>
+                    </ul>
+
+                </div>
+
+
+             </section>
+
+            </div>
+             
+             
+
+             <!--Explore topics section-->
+
+             <div class="explore-wrapper">
+             <section class="explore">
+                <p class="pre-title">EXPLORE TOPICS</p>
+                <h1>Dive Deeper</h1>
+                <p class="subtitle">Each team member has researched a unique angle on SDG 14.</p>
+
+                <div class="explore-cards">
+                <div class="explore-card">
+                    <img src="Images/coral1.jpg" alt="Vibrant coral reef with tropical fish swimming through colourful coral formations">
+                    <h2>Coral Reef Conservation</h2>
+                    <p>Coral bleaching, restoration projects, and how students can help protect these vital ecosystems.</p>
+                    <a href="content_ST1.html">Read More...</a>
+                </div>
+
+                <div class="explore-card">
+                    <img src="Images/Sustainable-Fishing.jpg" alt="Fisherman casting a net at sunset over calm ocean water">
+                    <h2>Sustainable Fishing</h2>
+                    <p>Overfishing impacts, sustainable alternatives, and how to make responsible seafood choices.</p>
+                    <a href="content_ST2.html">Read More...</a>
+                </div>
+
+                <div class="explore-card">
+                    <img src="Images/plastic-pollution.jpeg" alt="Plastic waste and pollution floating beneath the surface of the ocean">
+                    <h2>Ocean Plastic &amp; Pollution</h2>
+                    <p>From microplastics to the Great Pacific Garbage Patch — the scale of the plastic crisis explained.</p>
+                    <br><br><a href="content_ST3.html">Read More...</a>
+                </div>
+
+                <div class="explore-card">
+                    <img src="Images/Scalloped-Hammerhead.jpg" alt="Scalloped hammerhead shark swimming in deep blue ocean water">
+                    <h2>Marine Biodiversity</h2>
+                    <p>Endangered species, marine protected areas, and conservation success stories from around the world.</p>
+                    <a href="content_ST4.html">Read More...</a>
+                </div>
+            
+                </div>
+            </section>
+            </div>
+            
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>A student website dedicated to SDG 14: Life Below Water.
+                    Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+                        <li><a href="validation_ST1.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+        <a href="#top" class="go-to-top">↑</a>
+
+    </body>
+</html>

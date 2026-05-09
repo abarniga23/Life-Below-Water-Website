@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AIS - OceanSpark</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            /* Hero section */
+            .page-hero {
+                position: relative;
+                min-height: 600px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                overflow: hidden;
+            }
+            .page-hero-content {
+                position: relative;
+                z-index: 2;
+                padding: 40px 20px;
+                max-width: 700px;
+            }
+            .page-hero h1 {
+                font-size: clamp(28px, 4vw, 52px);
+                font-weight: 900;
+                color: white;
+                margin-bottom: 14px;
+            }
+            .page-hero p {
+                color: rgba(255, 255, 255, 0.85);
+                font-size: 16px;
+                line-height: 1.7;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            /* Section layout */
+            section { padding: 40px 40px; }
+
+            /* Centred labels */
+            .section-label {
+                text-align: center;
+                display: block;
+                margin-bottom: 8px;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #1A2D5A;
+            }
+            .section-title {
+                text-align: center;
+                font-size: clamp(24px, 3vw, 36px);
+                font-weight: 900;
+                color: #1A0533;
+                margin-bottom: 12px;
+            }
+            .section-subtitle {
+                text-align: center;
+                display: block;
+                max-width: 600px;
+                margin: 0 auto 32px;
+                font-size: 15px;
+                color: #555;
+                line-height: 1.7;
+            }
+
+            /* Action card grid */
+            .actions-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 25px;
+                margin-bottom: 36px;
+            }
+            .action-card {
+                background: #ffffff;
+                border-radius: 14px;
+                padding: 24px;
+                border: 3px solid #264fae;
+                cursor: pointer;
+                transition: all .25s;
+                box-shadow: 0 4px 20px rgba(123,156,255,0.15);
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .action-card:hover {
+                border-color: #4f9de2;
+                transform: translateY(-4px);
+                box-shadow: 0 8px 28px rgba(123,156,255,0.25);
+            }
+            .action-card.selected {
+                border-color: #3dabfa;
+                background: #c7f6ff;
+                box-shadow: 0 0 0 4px rgba(2, 86, 135, 0.2);
+            }
+            .action-card.selected::after {
+                content: '✓';
+                position: absolute;
+                top: 12px; right: 14px;
+                background: #3dabfa;
+                color: white;
+                width: 26px; height: 26px;
+                border-radius: 50%;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 14px; font-weight: 700;
+            }
+            .a-image {
+                width: 100%;
+                height: 150px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            .a-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+            .action-card:hover .a-image img { transform: scale(1.05); }
+            .a-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #2A1050; }
+            .a-desc  { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 12px; flex-grow: 1; }
+            .a-points {
+                display: inline-block;
+                background: #4f9de2;
+                color: #ffffff;
+                font-size: 12px; font-weight: 700;
+                padding: 4px 12px; border-radius: 20px;
+            }
+
+            /* ── FEEDBACK PANEL ── */
+            .feedback-panel {
+                height:400px;
+                border-radius: 16px;
+                padding: 36px 32px;
+                border: 2px solid rgba(0,0,0,0.15);
+                text-align: center;
+                transition: background-image 0.6s ease, box-shadow 0.4s ease;
+                background: #b9e6ff;
+                box-shadow: 0 4px 20px rgba(100,100,180,0.12);
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            
+
+            /* Dark overlay over image so text stays readable */
+            .feedback-panel::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.45);
+                border-radius: 16px;
+                z-index: 0;
+            }
+
+            /* Default state — no image, no overlay needed */
+            .feedback-panel.default::before { background: transparent; }
+
+            /* Content sits above the overlay */
+            .feedback-panel > * { position: relative; z-index: 1; }
+
+            /* LOW — ocean pollution image (impact-low.png) */
+            .feedback-panel.low {
+                background-image: url('Images/impact-low.png');
+                background-size: cover;
+                background-position: center;
+                box-shadow: 0 8px 32px rgba(80,120,220,0.25);
+            }
+
+            /* MEDIUM — split ocean image (impact-medium.png) */
+            .feedback-panel.medium {
+                background-image: url('Images/impact-medium.png');
+                background-size: cover;
+                background-position: center;
+                box-shadow: 0 8px 32px rgba(60,180,160,0.3);
+            }
+
+            /* HIGH — vibrant coral reef image (impact-high.png) */
+            .feedback-panel.high {
+                background-image: url('Images/impact-high.png');
+                background-size: cover;
+                background-position: center;
+                box-shadow: 0 8px 32px rgba(255,140,90,0.35);
+            }
+
+            /* Score number — white on image, dark on default */
+            .feedback-panel .score-num {
+                font-size: 64px;
+                font-weight: 900;
+                transition: color 0.4s;
+                color: #2A1050;
+            }
+            .feedback-panel.low    .score-num,
+            .feedback-panel.medium .score-num,
+            .feedback-panel.high   .score-num { color: white; }
+
+            .score-label {
+                font-size: 14px;
+                color: rgba(0,0,0,0.55);
+                margin-bottom: 14px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+            .feedback-panel.low    .score-label,
+            .feedback-panel.medium .score-label,
+            .feedback-panel.high   .score-label { color: rgba(255,255,255,0.8); }
+
+            /* Impact badge */
+            .impact-badge {
+                display: inline-block;
+                padding: 10px 24px;
+                border-radius: 24px;
+                font-weight: 700;
+                font-size: 16px;
+                margin-bottom: 18px;
+                letter-spacing: 0.5px;
+            }
+            .feedback-panel.default .impact-badge { background: rgba(255,255,255,0.5);  color: #2A1050; }
+            .feedback-panel.low     .impact-badge,
+            .feedback-panel.medium  .impact-badge,
+            .feedback-panel.high    .impact-badge {
+                background: rgba(255,255,255,0.25);
+                color: white;
+                border: 2px solid rgba(255,255,255,0.6);
+            }
+
+            /* Impact message */
+            .impact-msg {
+                font-size: 15px;
+                color: rgba(0,0,0,0.65);
+                line-height: 1.7;
+                max-width: 520px;
+                margin: 0 auto 24px;
+                font-weight: 500;
+            }
+            .feedback-panel.low    .impact-msg,
+            .feedback-panel.medium .impact-msg,
+            .feedback-panel.high   .impact-msg { color: rgba(255,255,255,0.9); }
+
+            /* Reset button */
+            .reset-btn {
+                background: rgba(42,16,80,0.85);
+                color: white;
+                border: none;
+                padding: 11px 28px;
+                border-radius: 10px;
+                font-weight: 600;
+                font-size: 14px;
+                cursor: pointer;
+                font-family: sans-serif;
+                transition: all .2s;
+            }
+            .reset-btn:hover { background: #2A1050; transform: translateY(-2px); }
+        </style>
+    </head>
+    <body id="top">
+
+        <!-- Navigation -->
+        <header>
+            <div class="navbar">
+                <div class="logo">
+                    <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html" class="active">AIS</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Hero with video background -->
+            <div class="page-hero">
+                <video class="hero-video" autoplay muted loop playsinline>
+                    <source src="Videos/ais.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+                <div class="page-hero-content">
+                    <h1>What's Your Ocean Impact?</h1>
+                    <p>Select the actions you already take or are willing to try. See how your choices add up to make a real difference for SDG 14.</p>
+                </div>
+            </div>
+
+            <!-- AIS Section -->
+            <section>
+                <div class="container">
+                    <div class="section-label">Pick Your Actions</div>
+                    <h2 class="section-title">Choose What You Do</h2>
+                    <p class="section-subtitle">There are no right or wrong answers — it's about exploring choices and impact. Select as many as you like.</p>
+
+                    <!-- 10 Action cards -->
+                    <div class="actions-grid" id="actions">
+
+                        <div class="action-card" onclick="toggle(this,3)">
+                            <div class="a-image"><img src="Images/plastic.jpg" alt="Person carrying a reusable canvas bag filled with glass bottles"></div>
+                            <div class="a-title">Refuse Single-Use Plastic</div>
+                            <div class="a-desc">Carry reusable bags, bottles, and coffee cups. Decline plastic straws and cutlery.</div>
+                            <div class="a-points">3 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,4)">
+                            <div class="a-image"><img src="Images/beach.jpg" alt="People collecting plastic waste and litter on a sandy beach"></div>
+                            <div class="a-title">Join a Beach Cleanup</div>
+                            <div class="a-desc">Volunteer for a local coastal cleanup event. Even one session removes hundreds of pieces of debris.</div>
+                            <div class="a-points">4 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,2)">
+                            <div class="a-image"><img src="Images/sustainableseafood.jpg" alt="Fresh fish displayed on ice at an outdoor seafood market"></div>
+                            <div class="a-title">Choose Sustainable Seafood</div>
+                            <div class="a-desc">Look for MSC-certified labels when shopping. Avoid species listed as endangered or overfished.</div>
+                            <div class="a-points">2 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,4)">
+                            <div class="a-image"><img src="Images/awareness.jpg" alt="Protect the Oceans graffiti mural painted on a wall with a whale illustration"></div>
+                            <div class="a-title">Spread Awareness</div>
+                            <div class="a-desc">Share ocean conservation content. Talk to friends and family about SDG 14 issues.</div>
+                            <div class="a-points">4 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,2)">
+                            <div class="a-image"><img src="Images/charity.jpg" alt="Marine conservation volunteer holding a rescued sea turtle with gloved hands"></div>
+                            <div class="a-title">Support a Marine Charity</div>
+                            <div class="a-desc">Support or volunteer with groups like WWF, Ocean Conservancy, or Surfers Against Sewage.</div>
+                            <div class="a-points">2 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,3)">
+                            <div class="a-image"><img src="Images/reefsafe.jpg" alt="Colourful coral reef with tropical fish swimming in clear blue water"></div>
+                            <div class="a-title">Use Reef-Safe Products</div>
+                            <div class="a-desc">Switch to reef-safe sunscreen and biodegradable cleaning products to protect marine ecosystems.</div>
+                            <div class="a-points">3 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,3)">
+                            <div class="a-image"><img src="Images/seafoodwatch.png" alt="Person using the Seafood Watch sustainability app at a fish market"></div>
+                            <div class="a-title">Use the Seafood Watch App</div>
+                            <div class="a-desc">Get the free Seafood Watch app for instant green, amber, or red sustainability ratings before you buy.</div>
+                            <div class="a-points">3 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,4)">
+                            <div class="a-image"><img src="Images/recycle.jpg" alt="Four coloured recycling bins labelled metal, plastic, glass and paper against a brick wall"></div>
+                            <div class="a-title">Recycle Properly</div>
+                            <div class="a-desc">Ensure plastics, glass, and metals go to recycling. Proper recycling prevents waste reaching waterways.</div>
+                            <div class="a-points">4 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,2)">
+                            <div class="a-image"><img src="Images/mangrove.jpg" alt="Mangrove forest with tangled roots reflected in calm green coastal water"></div>
+                            <div class="a-title">Protect Coastal Habitats</div>
+                            <div class="a-desc">Restore mangroves and seagrasses to sequester carbon and protect marine nurseries.</div>
+                            <div class="a-points">2 points</div>
+                        </div>
+
+                        <div class="action-card" onclick="toggle(this,3)">
+                            <div class="a-image"><img src="Images/whale.jpg" alt="Whale shark swimming in deep blue open ocean water"></div>
+                            <div class="a-title">Join Citizen Science Project</div>
+                            <div class="a-desc">Join citizen science to track marine species like the hawksbill turtle and whale shark.</div>
+                            <div class="a-points">3 points</div>
+                        </div>
+
+                    </div>
+
+                    <!-- Feedback panel — background image changes per impact level -->
+                    <div class="feedback-panel default" id="feedback">
+                        <div class="score-num" id="score">0</div>
+                        <div class="score-label">Total Impact Points</div>
+                        <div class="impact-badge" id="badge">Select actions above</div>
+                        <div class="impact-msg" id="msg">Select actions above to see your personal ocean impact score.</div>
+                        <button class="reset-btn" onclick="reset()">&#8635; Reset</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>A student website dedicated to SDG 14: Life Below Water.
+                    Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+                        <li><a href="validation_ST2.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+        <a href="#top" class="go-to-top">↑</a>
+
+        <script>
+            let total = 0;
+            function toggle(el, pts) {
+                if (el.classList.contains('selected')) {
+                    el.classList.remove('selected');
+                    total -= pts;
+                } else {
+                    el.classList.add('selected');
+                    total += pts;
+                }
+                update();
+            }
+            function update() {
+                document.getElementById('score').textContent = total;
+                const panel = document.getElementById('feedback');
+                const badge = document.getElementById('badge');
+                const msg   = document.getElementById('msg');
+
+                if (total === 0) {
+                    panel.className = 'feedback-panel default';
+                    badge.textContent = 'Select actions above';
+                    msg.textContent   = 'Select actions above to see your personal ocean impact score.';
+
+                } else if (total <= 10) {
+                    panel.className = 'feedback-panel low';
+                    badge.textContent = ' Low Impact';
+                    msg.textContent   = 'Every journey starts somewhere! You\'re beginning to make a difference. Try adding a few more actions to increase your impact.';
+
+                } else if (total <= 20) {
+                    panel.className = 'feedback-panel medium';
+                    badge.textContent = ' Medium Impact';
+                    msg.textContent   = 'Great effort! You\'re making a meaningful contribution to ocean conservation. Share these actions with friends to multiply your impact.';
+
+                } else {
+                    panel.className = 'feedback-panel high';
+                    badge.textContent = ' High Impact';
+                    msg.textContent   = 'Incredible commitment! You\'re a true ocean champion. Your actions are making a real difference to SDG 14. Consider inspiring others to join you!';
+                }
+            }
+            function reset() {
+                document.querySelectorAll('.action-card').forEach(c => c.classList.remove('selected'));
+                total = 0;
+                update();
+            }
+        </script>
+
+    </body>
+</html>

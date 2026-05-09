@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - Abarniga</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .card {
+            background-color: #FFFFFF ;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-top:4px solid #7DD8C8; 
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        main {
+            flex: 3;
+        }
+
+        aside {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .aside-card { 
+            background:#FFFFFF; 
+            border-radius:22px;
+            box-shadow:0 4px 14px rgba(26,45,90,0.08);
+            padding:1.8rem; 
+            border-top:4px solid #7DD8C8; 
+        }
+
+        .aside-card h3 {
+            font-family:'Playfair Display',serif;
+            color:#1A2D5A;
+            font-size:1.05rem;
+            margin-bottom:1.1rem;
+            padding-bottom:0.6rem;
+            border-bottom:2px solid rgba(125,216,200,0.15);
+        }
+
+        .nav-ul { 
+            list-style:none; 
+            margin:0; }
+
+        .nav-ul > li {
+            font-weight:700;
+            color:#1A2D5A;
+            font-size:0.78rem;
+            text-transform:uppercase;
+            letter-spacing:0.8px;
+            margin-top:1rem;
+            margin-bottom:0.2rem;
+        }
+
+        .nav-ul ul { 
+            list-style:none; 
+            margin:0 0 0 0.4rem;
+         }
+
+        .nav-ul ul li { 
+            margin:0.15rem 0; 
+        }
+
+        .nav-ul a {
+            color:#1ea4c5;
+            text-decoration:none;
+            font-size:0.82rem;
+            font-weight:500;
+            display:block;
+            padding:4px 9px;
+            border-radius:8px;
+        }
+
+        .nav-ul a:hover {
+            background:rgba(125,216,200,0.15);
+            color:#1A2D5A;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+            font-family: sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #000000; 
+            padding: 10px;             
+            text-align: left;
+        }
+
+        .top {
+             text-align:right; 
+             margin-top:1.5rem;
+         }
+
+        .top a {
+                background:#1A2D5A; 
+                color:#fff; 
+                padding:0.5rem 1.4rem;
+                border-radius:30px; 
+                font-weight:600;
+                font-size:0.84rem; 
+                text-decoration:none; 
+                display:inline-block;
+                transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1.1); 
+            }
+        .top a:hover {
+             background:#1ea4c5; 
+             transform:translateY(-2px); 
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header id="top">
+    <div class="navbar">
+        <div class="logo">
+            <img id="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="90">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="stud">
+    <center><h2>Abarniga Sivabalasundaram , OceanSpark, Student 02</h2></center>
+</section>
+
+<div class="container">
+
+<main>
+
+    <!--  SPLASH SCREEN  -->
+    <section class="card">
+        <h2 id="splash">Splash Screen</h2>
+        <h3>Technical Description</h3>
+        <p>The Splash Screen was built as a standalone HTML page without using the shared site template, as required by the brief. A full-screen background image is applied using a fixed-position <code>&lt;div&gt;</code> with an <code>&lt;img&gt;</code> element styled with <code>object-fit: cover</code> so it scales correctly across screen sizes. A semi-transparent dark overlay (<code>rgba(0,30,40,0.55)</code>) is layered on top using <code>position: fixed</code> to keep the text readable at all times.</p>
+        <p>The animated bubbles are created purely with CSS: fifteen <code>&lt;div&gt;</code> elements each receive the class <code>.bub</code>, which applies <code>border-radius: 50%</code>, a translucent background, and a custom <code>@keyframes bfloat</code> animation that moves each bubble upward while fading it out. Different <code>animation-delay</code> and <code>animation-duration</code> values on each bubble produce a natural, staggered floating effect.</p>
+        <p>The fish countdown ring uses an inline SVG with two <code>&lt;circle&gt;</code> elements: a static background ring and a progress ring whose <code>stroke-dashoffset</code> is animated from 0 to 352 (the full circumference) over 4 seconds via a <code>@keyframes ringDrain</code> animation. Three orbiting fish emoji are positioned absolutely and rotated continuously with <code>@keyframes fishOrbit</code>, each offset by a different <code>animation-delay</code> so they appear evenly spaced. The countdown number in the centre is updated every second by a JavaScript <code>setInterval</code>, and a <code>setTimeout</code> handles the 4-second automatic redirect to <code>home.html</code>. A "Skip Intro" button calls <code>skipIntro()</code>, which clears both timers and navigates immediately.</p>
+        <h3>Accessibility</h3>
+        <p>The background image carries a descriptive <code>alt</code> attribute ("Sea turtle swimming underwater over a coral reef") so screen-reader users receive context. The skip button includes an <code>aria-label</code> to give it a clear accessible name and uses a <code>:focus</code> style with a visible <code>outline</code> so keyboard users can identify it. The SDG tag, mission text, and team names are standard HTML text rather than images, keeping them readable by assistive technology. The overall colour contrast between the white text and the dark overlay meets WCAG AA guidelines.</p>
+        <h3>Link to the validation page</h3>
+        <p><a href="validation_ST2.html#splashVal">View Splash Screen validation</a></p>
+        <h3>Link to the page</h3>
+        <p><a href="splash.html">Splash Screen</a></p>
+    </section>
+
+    <!--  AIS  -->
+    <section class="card">
+        <h2 id="ais">SDG Action Impact Simulator (AIS)</h2>
+        <h3>Technical Description</h3>
+        <p>The AIS page uses the shared HTML template (header, main, footer) and links to the global <code>style.css</code>. Page-specific styles are defined in an embedded <code>&lt;style&gt;</code> block to keep them isolated from the global CSS. The action cards are arranged in a CSS Grid (<code>display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))</code>), which creates a responsive multi-column layout that collapses gracefully on smaller screens. Each card uses <code>border-radius</code>, <code>box-shadow</code>, and a <code>transition</code> to produce a smooth lift effect on hover.</p>
+        <p>JavaScript drives all interactive behaviour. An event listener on each card toggles a <code>selected</code> CSS class that changes the card's border colour and background, giving clear visual feedback. A central <code>updateScore()</code> function iterates over all selected cards, sums their <code>data-points</code> attributes, and updates the score display in real time. Depending on the total score the function also updates a feedback message (Low / Medium / High impact) and calls <code>document.body.style.backgroundImage</code> to swap the page background — low impact shows an image of a struggling reef, medium shows a recovering reef, and high shows a thriving ocean scene. The reset button deselects all cards and restores defaults.</p>
+        <h3>Accessibility</h3>
+        <p>All card thumbnail images include meaningful <code>alt</code> text describing the depicted action. Each card is keyboard-reachable via <code>tabindex="0"</code> and responds to both click and keypress events so keyboard-only users can select actions. The feedback panel uses a live region (<code>aria-live="polite"</code>) so screen readers announce score changes automatically. Semantic elements (<code>&lt;section&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;p&gt;</code>) are used throughout, and colour is never the only means of conveying selection state — a bold border and background change work together.</p>
+        <h3>Link to the validation page</h3>
+        <p><a href="validation_ST2.html#aisVal">View AIS validation</a></p>
+        <h3>Link to the page</h3>
+        <p><a href="ais.html">SDG Action Impact Simulator</a></p>
+    </section>
+
+    <!--  CONTENT PAGE  -->
+    <section class="card">
+        <h2 id="content">Content Page – Sustainable Fishing</h2>
+        <h3>Technical Description</h3>
+        <p>The Sustainable Fishing content page is built on the shared template and linked to the global stylesheet, with additional page-specific rules in an embedded <code>&lt;style&gt;</code> block. The page hero uses a full-width background image with an <code>rgba</code> overlay applied via a pseudo-element, keeping the heading text legible. The main content area is split into a two-column layout using CSS Grid: a wide <code>&lt;main&gt;</code> column for the article content and a narrower <code>&lt;aside&gt;</code> sticky sidebar for in-page navigation. The sidebar uses <code>position: sticky; top: 20px</code> so it remains visible as the user scrolls through the long article.</p>
+        <p>Content is divided into clearly labelled <code>&lt;section&gt;</code> elements with unique <code>id</code> attributes (e.g. <code>id="overview"</code>, <code>id="methods"</code>) that are targeted by anchor links in the sidebar. A certification grid near the bottom is created with a three-column CSS Grid (<code>grid-template-columns: repeat(3,1fr)</code>) to display fishing certification logos side by side. Images are styled with <code>border-radius</code>, <code>box-shadow</code>, and <code>max-width: 100%</code> to keep them responsive. A "Go to Top" button is fixed at the bottom-right of the viewport using <code>position: fixed</code> and an internal anchor.</p>
+        <h3>Accessibility</h3>
+        <p>Every image on the page carries a descriptive <code>alt</code> attribute. Semantic HTML elements — <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code> — provide a clear document outline for screen readers. Heading levels follow a strict hierarchy (<code>&lt;h1&gt;</code> for the page title, <code>&lt;h2&gt;</code> for major sections, <code>&lt;h3&gt;</code> for subsections) to aid navigation. Colour contrast between body text (<code>#1A2D5A</code>) and the white card background meets WCAG AA standards. The sticky sidebar navigation links have a visible hover state and sufficient padding for comfortable click targets.</p>
+        <h3>Link to the validation page</h3>
+        <p><a href="validation_ST2.html#contentVal">View Content Page validation</a></p>
+        <h3>Link to the page</h3>
+        <p><a href="content_ST2.html">Sustainable Fishing – Content Page</a></p>
+    </section>
+
+    <!--  CHALLENGES  -->
+    <section class="card">
+        <h2 id="challenge">Challenges and Lessons Learned</h2>
+        <p>One of the main challenges on the Splash Screen was synchronising the CSS ring-drain animation with the JavaScript countdown so both finished at exactly the same time. Initially the ring completed slightly before the number reached zero due to rendering delays. The fix was to set the CSS animation duration to <code>4s linear forwards</code> and start the JavaScript interval only inside <code>window.onload</code>, ensuring both begin at the same moment the page is fully rendered.</p>
+        <p>On the AIS page, dynamically swapping background images while keeping the card content readable required careful use of a semi-transparent overlay. Early attempts placed the overlay as a CSS <code>::before</code> pseudo-element on the body, but this conflicted with z-index stacking of the cards. The solution was to use a separate fixed-position <code>&lt;div class="bg-overlay"&gt;</code> that sits below the content layer but above the background image.</p>
+        <p>The key lesson across all three pages was the importance of testing at each step rather than building the whole page before checking. Catching layout bugs early — particularly with CSS Grid and <code>position: sticky</code> — saved significant time during the final validation pass.</p>
+    </section>
+
+    <!--  COMPLIANCE  -->
+    <section class="card">
+        <h2 id="compliance">Compliance</h2>
+        <p>All pages were developed in accordance with JANET regulations governing the publication of web pages. Content is appropriate for an academic audience and does not contain offensive, discriminatory, or harmful material. All externally sourced images are royalty-free and have been properly credited in the References section below. No copyrighted text has been reproduced from third-party sources; all written content is original.</p>
+        <p>The pages have been validated against W3C HTML standards with no errors. Basic accessibility practices — semantic markup, alt text, readable contrast ratios — have been applied throughout. No personal data is collected or processed on these pages. <a href="https://intranet.ecs.westminster.ac.uk/modules/4COSC011W/compliance.html" target="_blank">See the lecture notes for more details on compliance.</a></p>
+    </section>
+
+    <!--  GROUP MEETINGS  -->
+    <section class="card">
+        <h2 id="group">Group Meetings and Individual Contribution Log</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="6">Group Meetings and Contribution Log</th>
+                </tr>
+                <tr>
+                    <th>Meeting</th>
+                    <th>Date &amp; Time</th>
+                    <th>Format</th>
+                    <th>Objective</th>
+                    <th>Attended</th>
+                    <th>Your Individual Contribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>22nd Feb 2026</td>
+                    <td>Online - Google Meet</td>
+                    <td>Agree SDG and assign roles</td>
+                    <td>Yes</td>
+                    <td>I agreed to take responsibility for the role of Student 2, which includes the Splash Screen, AIS, and a content page.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>5th March 2026</td>
+                    <td>Online - Google Meet</td>
+                    <td>Our SDG goal was changed to a different one</td>
+                    <td>Yes</td>
+                    <td>I contributed to the discussion about switching to SDG 14 and agreed on the updated scope for my pages.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>15th March 2026</td>
+                    <td>Online - Google Meet</td>
+                    <td>Discussing the template and basic global CSS and deciding on it</td>
+                    <td>Yes</td>
+                    <td>I reviewed the shared template created by Student 1 and confirmed it worked correctly with my pages.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>24th March 2026</td>
+                    <td>Physical</td>
+                    <td>Progress review</td>
+                    <td>Yes</td>
+                    <td>I showed my progress on the Splash Screen and discussed the AIS card layout with the team.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>25th March 2026</td>
+                    <td>Physical</td>
+                    <td>Progress review</td>
+                    <td>Yes</td>
+                    <td>I demonstrated the completed AIS page and the background-swap JavaScript feature.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>27th March 2026</td>
+                    <td>Physical</td>
+                    <td>Progress review</td>
+                    <td>Yes</td>
+                    <td>I showed the completed content page and confirmed all validation screenshots were ready.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!--  REFERENCES  -->
+   <section class="card">
+        <h2 id="ref">References</h2>
+        <ul class="ref">
+ 
+            <li>Pexels (2026) <i>Free Stock Photos, Videos and Music.</i> Available at: <a href="https://www.pexels.com/" target="_blank">https://www.pexels.com/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>W3Schools (2026) <i>HTML and CSS Tutorials and Reference.</i> Available at: <a href="https://www.w3schools.com/" target="_blank">https://www.w3schools.com/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>United Nations (2026) <i>SDG 14: Life Below Water.</i> Available at: <a href="https://sdgs.un.org/goals/goal14" target="_blank">https://sdgs.un.org/goals/goal14</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Rare (2026) <i>Sustainable Fishing.</i> Available at: <a href="https://rare.org/pillar/sustainable-fishing/" target="_blank">https://rare.org/pillar/sustainable-fishing/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Smithsonian Ocean (2026) <i>Sustainable Fishing.</i> Available at: <a href="https://ocean.si.edu/conservation/fishing/sustainable-fishing" target="_blank">https://ocean.si.edu/conservation/fishing/sustainable-fishing</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>National Geographic Education (2026) <i>Sustainable Fishing.</i> Available at: <a href="https://education.nationalgeographic.org/resource/sustainable-fishing/" target="_blank">https://education.nationalgeographic.org/resource/sustainable-fishing/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Marine Stewardship Council (2026) <i>What is Sustainable Fishing?</i> Available at: <a href="https://www.msc.org/what-we-are-doing/our-approach/what-is-sustainable-fishing" target="_blank">https://www.msc.org/what-we-are-doing/our-approach/what-is-sustainable-fishing</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>World Wildlife Fund (2026) <i>Improving Fisheries.</i> Available at: <a href="https://www.worldwildlife.org/our-work/oceans/improving-fisheries/" target="_blank">https://www.worldwildlife.org/our-work/oceans/improving-fisheries/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Food and Agriculture Organization of the United Nations (2026) <i>Responsible Fishing.</i> Available at: <a href="https://www.fao.org/responsible-fishing/en/" target="_blank">https://www.fao.org/responsible-fishing/en/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Nature (2026) <i>Sustainable Fishing Research.</i> Available at: <a href="https://www.nature.com/articles/s41598-026-36752-3" target="_blank">https://www.nature.com/articles/s41598-026-36752-3</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>UNESCWA (2026) <i>Sustainable Fishing – SD Glossary.</i> Available at: <a href="https://www.unescwa.org/sd-glossary/sustainable-fishing" target="_blank">https://www.unescwa.org/sd-glossary/sustainable-fishing</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Green Business Benchmark (2026) <i>8 Sustainable Fishing Practices.</i> Available at: <a href="https://www.greenbusinessbenchmark.com/archive/8-sustainable-fishing-practices" target="_blank">https://www.greenbusinessbenchmark.com/archive/8-sustainable-fishing-practices</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>WWF Mediterranean Marine Initiative (2026) <i>Sustainable Fishing Tourism.</i> Available at: <a href="https://www.wwfmmi.org/what_we_do/fisheries/transforming_small_scale_fisheries/sustainable_fishing_tourism/" target="_blank">https://www.wwfmmi.org/what_we_do/fisheries/transforming_small_scale_fisheries/sustainable_fishing_tourism/</a> (Last accessed: 29 March 2026).</li>
+ 
+            <li>Seafood Watch (2026) <i>Sustainable Solutions.</i> Available at: <a href="https://www.seafoodwatch.org/seafood-basics/sustainable-solutions" target="_blank">https://www.seafoodwatch.org/seafood-basics/sustainable-solutions</a> (Last accessed: 29 March 2026).</li>
+ 
+        </ul>
+    </section>
+
+    <p class="top"><a href="#top">Go to top</a></p>
+
+</main>
+
+<aside>
+    <div class="aside-card">
+        <h3>Core pages developed:</h3>
+        <ul class="nav-ul">
+            <li>
+                Student 2 - Abarniga Sivabalasundaram
+                <ul>
+                    <li><a href="#splash">Splash Screen</a></li>
+                    <li><a href="#ais">AIS</a></li>
+                    <li><a href="#content">Content</a></li>
+                </ul>
+            </li>
+            <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+            <li><a href="#compliance">Compliance</a></li>
+            <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+            <li><a href="#ref">References</a></li>
+        </ul>
+    </div>
+</aside>
+
+</div>
+
+<        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="logo">
+                        <img class="cwlogo" src="Images/cw_logo.png" alt="OceanSpark website logo" width="250" height="80">
+                    </div>
+                    <p>Dedicated to SDG 14: Life Below Water. Built by Team SPARK at the University of Westminster, 2025/26.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PAGES</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Action Simulator</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTENT</h3>
+                    <ul>
+                        <li><a href="content_ST1.html">Coral ReeF Conservation</a></li>
+                        <li><a href="content_ST2.html">Sustainable Fishing</a></li>
+                        <li><a href="content_ST3.html">Ocean Plastic &amp; Pollution</a></li>
+                        <li><a href="content_ST4.html">Biodiversity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFO</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+                        <li><a href="validation_ST2.html">Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Team SPARK · University of Westminster · 4COSC011W
+            </div>
+        </footer>
+
+</body>
+</html>
